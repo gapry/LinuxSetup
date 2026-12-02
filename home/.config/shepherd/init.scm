@@ -24,6 +24,6 @@
 
 (register-services services-list)
 
-(define daemon-list '(dns redis glances))
+(define daemon-list '(dns glances))
 
 (start-in-the-background daemon-list)
