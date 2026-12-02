@@ -10,6 +10,7 @@
 (load (string-append config-dir "litellm.scm"))
 (load (string-append config-dir "litellm_anthropic.scm"))
 (load (string-append config-dir "litellm_openai.scm"))
+(load (string-append config-dir "openclaw.scm"))
 
 (define services-list
   (list dns-service 
@@ -18,7 +19,8 @@
         mysql-service
         postgresql-service
         litellm-anthropic-service
-        litellm-openai-service))
+        litellm-openai-service
+        openclaw-service))
 
 (register-services services-list)
 
