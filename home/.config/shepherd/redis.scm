@@ -1,3 +1,5 @@
+(use-modules ((shepherd support) #:select (mkdir-p)))
+
 (define redis-service
   (let ((data-dir (string-append (getenv "HOME") "/.local/share/redis"))
         (run-dir  (string-append (getenv "HOME") "/.local/run/redis"))
