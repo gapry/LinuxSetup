@@ -132,22 +132,20 @@ flowchart TB
 ## Testing
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph Host["host"]
     Make["make qemu-&lt;os&gt;-test"] --> Sync["sync_shared.sh<br/>worktree -> tests/qemu/shared/<br/>LinuxSetup/ + test.log"]
     Sync --> QEMU["qemu-system-x86_64<br/>-virtfs shared (9p)<br/>-enable-kvm"]
-    Log["tests/qemu/shared/test.log"]
   end
   subgraph Guest["guest"]
-    Boot["boot"] --> Login["autologin"]
-    Login --> Mount["mount 9p shared -> /mnt/shared"]
-    Mount --> Env["LINUXSETUP_DIR=/mnt/shared/LinuxSetup"]
-    Env --> Install["sh /mnt/shared/LinuxSetup/utils/install.sh"]
+    Boot["boot<br/>autologin"] --> Mount["mount 9p shared<br/>to /mnt/shared"]
+    Mount --> Env["LINUXSETUP_DIR=<br/>/mnt/shared/LinuxSetup"]
+    Env --> Install["sh /mnt/shared/LinuxSetup/<br/>utils/install.sh"]
     Install --> Verify["verify fish / nix / HM / cs"]
-    Verify --> Result["tee /mnt/shared/test.log<br/>LINUXSETUP TEST PASSED | FAILED"]
+    Verify --> Result["tee /mnt/shared/test.log<br/>LINUXSETUP TEST<br/>PASSED | FAILED"]
   end
   QEMU --> Boot
-  Result --> Log
+  Result --> Log["host: tests/qemu/shared/test.log"]
 ```
 
 ### Ubuntu VM
