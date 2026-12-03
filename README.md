@@ -70,8 +70,8 @@ flowchart TB
   Systemd --> Shepherd["GNU Shepherd"]
   Shepherd --> Services["Auto-start: DNS, glances<br/>DNS uses cloudflared<br/>Other: PostgreSQL, MySQL,<br/>Redis, LiteLLM, OpenClaw"]
 
-  classDef system fill:#ddf4ff,stroke:#0969da,color:#0a3069
-  classDef tool fill:#fbefff,stroke:#8250df,color:#3c1e70
+  classDef system fill:#262626,stroke:#a3a3a3,color:#fafafa,stroke-width:2px
+  classDef tool fill:#fafafa,stroke:#737373,color:#171717,stroke-width:2px
   class Ubuntu,Desktop,Systemd,XMonad,Shepherd system
   class Apps,Alacritty,Fish,Zellij,Services tool
 ```
@@ -87,9 +87,9 @@ flowchart TB
   Flake --> Core["nix/: nix.nix, nix-ld.nix<br/>shell/: fish.nix<br/>network/: network.nix<br/>(NetworkManager +<br/>nm-applet)<br/>container/: docker.nix<br/>packages/: *.nix per tool"]
   Flake --> Desktop["wm/: xmonad.nix<br/>(XMonad + LightDM)<br/>desktop/: flatpak.nix<br/>input/: fcit5.nix<br/>audio/: audio.nix<br/>(PipeWire + volumeicon)<br/>font/: fonts.nix"]
 
-  classDef tool fill:#fbefff,stroke:#8250df,color:#3c1e70
-  classDef config fill:#fff8c5,stroke:#9a6700,color:#4d2d00
-  classDef result fill:#dafbe1,stroke:#1a7f37,color:#044e1c
+  classDef tool fill:#fafafa,stroke:#737373,color:#171717,stroke-width:2px
+  classDef config fill:#e5e5e5,stroke:#525252,color:#262626,stroke-width:2px,stroke-dasharray:6 3
+  classDef result fill:#525252,stroke:#d4d4d4,color:#fafafa,stroke-width:2px,stroke-dasharray:6 3
   class Repository,Machine,Flake,Core,Desktop config
   class Rebuild tool
   class SystemConfig result
@@ -110,9 +110,9 @@ flowchart TB
   IsNixOS -->|false| GenericLinux["targets.genericLinux<br/>nixGL (NVIDIA or Mesa)"]
   IsNixOS -->|true| Plain["Home Manager on NixOS<br/>no nixGL wrapping"]
 
-  classDef tool fill:#fbefff,stroke:#8250df,color:#3c1e70
-  classDef config fill:#fff8c5,stroke:#9a6700,color:#4d2d00
-  classDef result fill:#dafbe1,stroke:#1a7f37,color:#044e1c
+  classDef tool fill:#fafafa,stroke:#737373,color:#171717,stroke-width:2px
+  classDef config fill:#e5e5e5,stroke:#525252,color:#262626,stroke-width:2px,stroke-dasharray:6 3
+  classDef result fill:#525252,stroke:#d4d4d4,color:#fafafa,stroke-width:2px,stroke-dasharray:6 3
   class Install,Sync,Ubuntu,NixOS,Curl,Switch tool
   class OS,IsNixOS config
   class GenericLinux,Plain result
@@ -134,10 +134,10 @@ flowchart TB
   Activate --> Profile["~/.nix-profile<br/>CLI tools"]
   Activate --> Config["config + units<br/>Redis / DB / Shepherd"]
 
-  classDef system fill:#ddf4ff,stroke:#0969da,color:#0a3069
-  classDef tool fill:#fbefff,stroke:#8250df,color:#3c1e70
-  classDef config fill:#fff8c5,stroke:#9a6700,color:#4d2d00
-  classDef result fill:#dafbe1,stroke:#1a7f37,color:#044e1c
+  classDef system fill:#262626,stroke:#a3a3a3,color:#fafafa,stroke-width:2px
+  classDef tool fill:#fafafa,stroke:#737373,color:#171717,stroke-width:2px
+  classDef config fill:#e5e5e5,stroke:#525252,color:#262626,stroke-width:2px,stroke-dasharray:6 3
+  classDef result fill:#525252,stroke:#d4d4d4,color:#fafafa,stroke-width:2px,stroke-dasharray:6 3
   class Fish,HomeManager,Nix system
   class SwitchCmd,GC,Activate tool
   class Flake config
@@ -158,10 +158,10 @@ flowchart TB
   Verify --> Result["LINUXSETUP TEST<br/>PASSED / FAILED<br/>tee /mnt/shared/test.log"]
   Result --> Log["Host<br/>tests/qemu/shared/test.log"]
 
-  classDef system fill:#ddf4ff,stroke:#0969da,color:#0a3069
-  classDef tool fill:#fbefff,stroke:#8250df,color:#3c1e70
-  classDef config fill:#fff8c5,stroke:#9a6700,color:#4d2d00
-  classDef result fill:#dafbe1,stroke:#1a7f37,color:#044e1c
+  classDef system fill:#262626,stroke:#a3a3a3,color:#fafafa,stroke-width:2px
+  classDef tool fill:#fafafa,stroke:#737373,color:#171717,stroke-width:2px
+  classDef config fill:#e5e5e5,stroke:#525252,color:#262626,stroke-width:2px,stroke-dasharray:6 3
+  classDef result fill:#525252,stroke:#d4d4d4,color:#fafafa,stroke-width:2px,stroke-dasharray:6 3
   class QEMU,Boot system
   class Make,Sync,Mount,Install,Verify tool
   class Env config
@@ -180,10 +180,10 @@ flowchart TB
   QEMU --> CloudInit["cloud-init (first boot only)<br/>sudoers, ttyS0 autologin,<br/>test trigger, 9p mount"]
   CloudInit --> Test["tests/qemu/ubuntu/<br/>guest-test.sh"]
 
-  classDef system fill:#ddf4ff,stroke:#0969da,color:#0a3069
-  classDef tool fill:#fbefff,stroke:#8250df,color:#3c1e70
-  classDef config fill:#fff8c5,stroke:#9a6700,color:#4d2d00
-  classDef result fill:#dafbe1,stroke:#1a7f37,color:#044e1c
+  classDef system fill:#262626,stroke:#a3a3a3,color:#fafafa,stroke-width:2px
+  classDef tool fill:#fafafa,stroke:#737373,color:#171717,stroke-width:2px
+  classDef config fill:#e5e5e5,stroke:#525252,color:#262626,stroke-width:2px,stroke-dasharray:6 3
+  classDef result fill:#525252,stroke:#d4d4d4,color:#fafafa,stroke-width:2px,stroke-dasharray:6 3
   class QEMU system
   class CloudInit,Test tool
   class Image,Config config
@@ -203,10 +203,10 @@ flowchart TB
   NixBuild --> VM[".cache/qemu/nixos/vm/bin/<br/>run-linuxsetup-qemu-vm"]
   VM --> Storage["Host kernel + initrd<br/>/nix/store via 9p (read-only)<br/>qcow2: guest writes<br/>no bootloader"]
 
-  classDef system fill:#ddf4ff,stroke:#0969da,color:#0a3069
-  classDef tool fill:#fbefff,stroke:#8250df,color:#3c1e70
-  classDef config fill:#fff8c5,stroke:#9a6700,color:#4d2d00
-  classDef result fill:#dafbe1,stroke:#1a7f37,color:#044e1c
+  classDef system fill:#262626,stroke:#a3a3a3,color:#fafafa,stroke-width:2px
+  classDef tool fill:#fafafa,stroke:#737373,color:#171717,stroke-width:2px
+  classDef config fill:#e5e5e5,stroke:#525252,color:#262626,stroke-width:2px,stroke-dasharray:6 3
+  classDef result fill:#525252,stroke:#d4d4d4,color:#fafafa,stroke-width:2px,stroke-dasharray:6 3
   class Storage system
   class Run,Test,Build,HomeManager,NixBuild tool
   class Flake,Paths config
