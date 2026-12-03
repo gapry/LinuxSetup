@@ -58,178 +58,131 @@ make qemu-nixos-test                # boot the NixOS VM and run install.sh again
 
 ### Ubuntu
 
-```text
-+-------------------------------------------------------------+
-|                        Ubuntu                               |
-+----------------------------+--------------------------------+
-                             |
-        +--------------------+--------------------+
-        |                                         |
-   DESKTOP (X11)                            systemd --user
-        |                                         |
-   ~/.xsession                                    |
-        |                                      Shepherd
-     XMonad                                       +-- PostgreSQL
-        |                                         +-- MySQL
-   +----+-----+                                   +-- Redis
-   |    |     |                                   +-- cloudflared
-xmobar GUI  Alacritty                             +-- LiteLLM
-              |
-            Fish
-              |
-            Zellij
+```mermaid
+flowchart TB
+  Ubuntu["Ubuntu"] --> Desktop["DESKTOP (X11)"]
+  Ubuntu --> Systemd["systemd --user"]
+  Desktop --> Xsession["~/.xsession"]
+  Xsession --> XMonad["XMonad"]
+  XMonad --> Xmobar["xmobar"]
+  XMonad --> GUI["GUI"]
+  XMonad --> Alacritty["Alacritty"]
+  Alacritty --> Fish["Fish"]
+  Fish --> Zellij["Zellij"]
+  Systemd --> Shepherd["Shepherd"]
+  Shepherd --> PostgreSQL["PostgreSQL"]
+  Shepherd --> MySQL["MySQL"]
+  Shepherd --> Redis["Redis"]
+  Shepherd --> Cloudflared["cloudflared"]
+  Shepherd --> LiteLLM["LiteLLM"]
 ```
 
 ### NixOS
 
-```text
-+-------------------------------------------------------------+
-|                         NixOS                               |
-|            /etc/nixos  <--  etc/nixos (repository)          |
-+----------------------------+--------------------------------+
-                             |
-                nixos-rebuild switch --flake #linuxsetup
-                             |
-                         flake.nix
-               imports every <subdir>/*.nix module
-                             |
-     +-----------+-----------+-----------+-----------+
-     |           |           |           |           |
-   nix/       shell/        wm/       desktop/     input/
-   nix.nix    fish.nix    xmonad.nix  flatpak.nix  fcitx5.nix
-   nix-ld.nix             lightdm
-
-     +-----------+-----------+-----------+-----------+
-     |           |           |           |           |
-   audio/      font/      network/    container/   packages/
-   pipewire    fonts.nix  NetworkManager docker.nix one *.nix
-   volumeicon             nm-applet                per tool
-                             |
-            configuration.nix + hardware-configuration.nix
-              (machine specific, kept out of the repo)
+```mermaid
+flowchart TB
+  subgraph NixOS["NixOS"]
+    Repository["etc/nixos (repository)"] --> SystemConfig["/etc/nixos"]
+    SystemConfig --> Rebuild["nixos-rebuild switch --flake #linuxsetup"]
+    Rebuild --> Flake["flake.nix<br/>imports every &lt;subdir&gt;/*.nix module"]
+    Flake --> Nix["nix/<br/>nix.nix<br/>nix-ld.nix"]
+    Flake --> Shell["shell/<br/>fish.nix"]
+    Flake --> WM["wm/<br/>xmonad.nix<br/>lightdm"]
+    Flake --> Desktop["desktop/<br/>flatpak.nix"]
+    Flake --> Input["input/<br/>fcitx5.nix"]
+    Flake --> Audio["audio/<br/>pipewire<br/>volumeicon"]
+    Flake --> Font["font/<br/>fonts.nix"]
+    Flake --> Network["network/<br/>NetworkManager<br/>nm-applet"]
+    Flake --> Container["container/<br/>docker.nix"]
+    Flake --> Packages["packages/<br/>one *.nix per tool"]
+    Flake --> Machine["configuration.nix + hardware-configuration.nix<br/>(machine specific, kept out of the repo)"]
+  end
 ```
 
 ### Shared Home Layer
 
-```text
-                     utils/install.sh
-                   reads /etc/os-release
-                             |
-              +--------------+--------------+
-              |                             |
-           ubuntu                         nixos
-     utils/os/ubuntu.sh              utils/os/nixos.sh
-     apt / snap / flatpak        /etc/nixos + nixos-rebuild
-              |                             |
-              +--------------+--------------+
-                             |
-                      pkgs/curl/curl.sh
-                    coursier + Temurin JVM
-                             |
-                   home/ -> $HOME (sync_file)
-                             |
-              home-manager switch --impure
-                             |
-                builtins.pathExists /etc/NIXOS
-              +--------------+--------------+
-              |                             |
-            false                         true
-     targets.genericLinux            plain Home Manager
-     nixGL (nvidia | mesa)           no nixGL wrapping
+```mermaid
+flowchart TB
+  Install["utils/install.sh<br/>reads /etc/os-release"]
+  Install --> Ubuntu["ubuntu<br/>utils/os/ubuntu.sh<br/>apt / snap / flatpak"]
+  Install --> NixOS["nixos<br/>utils/os/nixos.sh<br/>/etc/nixos + nixos-rebuild"]
+  Ubuntu --> Curl["pkgs/curl/curl.sh<br/>coursier + Temurin JVM"]
+  NixOS --> Curl
+  Curl --> Sync["home/ -> $HOME (sync_file)"]
+  Sync --> Switch["home-manager switch --impure"]
+  Switch --> IsNixOS{"builtins.pathExists /etc/NIXOS"}
+  IsNixOS -->|false| GenericLinux["targets.genericLinux<br/>nixGL (nvidia | mesa)"]
+  IsNixOS -->|true| Plain["plain Home Manager<br/>no nixGL wrapping"]
 ```
 
 ### Package Management
 
-```text
-                         Fish
-                   nixpkg_* functions
-                          |
-        +-----------------+-----------------+
-        |                 |                 |
-   nixpkg_init      nixpkg_update       nixpkg_gc
-   home-manager     flake update +      nix store gc
-      switch          hm switch             |
-        |                 |                 v
-        +--------+--------+          unreferenced paths
-                 |                    (keeps GC roots)
-                 v
-          Home Manager  <----  flake.nix + flake.lock
-             switch             home.nix -> *.nix
-                 |              nixpkgs / nixGL / unstable
-                 v
-                Nix
-           build / fetch
-                 |
-                 v
-            Generation
-         packages + files
-                 |
-                 v
-            activate
-                 |
-        +--------+--------+
-        |                 |
- ~/.nix-profile      config + units
-   CLI tools         Redis / DB / Shepherd
+```mermaid
+flowchart TB
+  Fish["Fish<br/>nixpkg_* functions"]
+  Fish --> Init["nixpkg_init<br/>home-manager switch"]
+  Fish --> Update["nixpkg_update<br/>flake update + hm switch"]
+  Fish --> GC["nixpkg_gc<br/>nix store gc"]
+  GC --> Unreferenced["unreferenced paths<br/>(keeps GC roots)"]
+  Init --> HomeManager["Home Manager<br/>switch"]
+  Update --> HomeManager
+  Flake["flake.nix + flake.lock<br/>home.nix -> *.nix<br/>nixpkgs / nixGL / unstable"] --> HomeManager
+  HomeManager --> Nix["Nix<br/>build / fetch"]
+  Nix --> Generation["Generation<br/>packages + files"]
+  Generation --> Activate["activate"]
+  Activate --> Profile["~/.nix-profile<br/>CLI tools"]
+  Activate --> Config["config + units<br/>Redis / DB / Shepherd"]
 ```
 
 ## Testing
 
-```text
- host                                       guest
-+------------------------------------+     +----------------------------------------------+
-| make qemu-<os>-test                |     | boot                                         |
-|   sync_shared.sh                   |     |   autologin                                  |
-|     worktree -> tests/qemu/shared/ |     |   mount 9p shared -> /mnt/shared             |
-|     LinuxSetup/ + test.log         | --> |   LINUXSETUP_DIR=/mnt/shared/LinuxSetup      |
-|   qemu-system-x86_64               |     |   sh /mnt/shared/LinuxSetup/utils/install.sh |
-|     -virtfs shared (9p)            |     |   verify fish / nix / HM / cs                |
-|     -enable-kvm                    | <-- |   tee /mnt/shared/test.log                   |
-+------------------------------------+     |   LINUXSETUP TEST PASSED | FAILED            |
-                                           +----------------------------------------------+
+```mermaid
+flowchart LR
+  subgraph Host["host"]
+    Make["make qemu-&lt;os&gt;-test"] --> Sync["sync_shared.sh<br/>worktree -> tests/qemu/shared/<br/>LinuxSetup/ + test.log"]
+    Sync --> QEMU["qemu-system-x86_64<br/>-virtfs shared (9p)<br/>-enable-kvm"]
+    Log["tests/qemu/shared/test.log"]
+  end
+  subgraph Guest["guest"]
+    Boot["boot"] --> Login["autologin"]
+    Login --> Mount["mount 9p shared -> /mnt/shared"]
+    Mount --> Env["LINUXSETUP_DIR=/mnt/shared/LinuxSetup"]
+    Env --> Install["sh /mnt/shared/LinuxSetup/utils/install.sh"]
+    Install --> Verify["verify fish / nix / HM / cs"]
+    Verify --> Result["tee /mnt/shared/test.log<br/>LINUXSETUP TEST PASSED | FAILED"]
+  end
+  QEMU --> Boot
+  Result --> Log
 ```
 
 ### Ubuntu VM
 
-```text
-downloads/ubuntu-26.04-server-cloudimg-amd64.img
-                   |
-                   | backing file
-                   v
-.cache/qemu/ubuntu-test.qcow2        tests/qemu/ubuntu/cloud-init-test.yaml
-                   |                                   |
-                   |                          xorriso -> seed.iso (cidata)
-                   |                                   |
-                   +----------------+------------------+
-                                    |
-                           qemu -nographic
-                                    |
-                      cloud-init (first boot only)
-                        sudoers, ttyS0 autologin,
-                        /etc/profile.d trigger, fstab 9p
-                                    |
-                        tests/qemu/ubuntu/guest-test.sh
+```mermaid
+flowchart TB
+  Image["downloads/ubuntu-26.04-server-cloudimg-amd64.img"]
+  Image -->|backing file| Disk[".cache/qemu/ubuntu-test.qcow2"]
+  Config["tests/qemu/ubuntu/cloud-init-test.yaml"] --> Seed["xorriso -> seed.iso (cidata)"]
+  Disk --> QEMU["qemu -nographic"]
+  Seed --> QEMU
+  QEMU --> CloudInit["cloud-init (first boot only)<br/>sudoers, ttyS0 autologin,<br/>/etc/profile.d trigger, fstab 9p"]
+  CloudInit --> Test["tests/qemu/ubuntu/guest-test.sh"]
 ```
 
 ### NixOS VM
 
-```text
-tests/qemu/nixos/build.sh
-  |
-  |  etc/nixos + tests/qemu/nixos/{configuration,hardware-configuration}.nix
-  |  nix build .#nixosConfigurations.linuxsetup.config.system.build.vm
-  |
-  |  Home Manager for user tester prebuilt on host
-  |  closure + flake inputs -> LINUXSETUP_VM_PATHS
-  |  -> virtualisation.additionalPaths
-  v
-.cache/qemu/nixos/vm/bin/run-linuxsetup-qemu-vm
-  |
-  |  kernel + initrd from host store, host /nix/store over 9p (ro)
-  |  qcow2 holds guest writes only, no bootloader
-  |
-  +-- run.sh   GTK window, xterm login shell
-  +-- test.sh  QEMU_KERNEL_PARAMS=linuxsetup.test, xterm runs the test
+```mermaid
+flowchart TB
+  Build["tests/qemu/nixos/build.sh"]
+  Build --> Config["etc/nixos + tests/qemu/nixos/{configuration,hardware-configuration}.nix"]
+  Config --> NixBuild["nix build .#nixosConfigurations.linuxsetup.config.system.build.vm"]
+  Build --> HomeManager["Home Manager for user tester prebuilt on host"]
+  HomeManager --> Paths["closure + flake inputs -> LINUXSETUP_VM_PATHS"]
+  Paths --> AdditionalPaths["virtualisation.additionalPaths"]
+  NixBuild --> VM[".cache/qemu/nixos/vm/bin/run-linuxsetup-qemu-vm"]
+  AdditionalPaths --> VM
+  VM --> Storage["kernel + initrd from host store, host /nix/store over 9p (ro)<br/>qcow2 holds guest writes only, no bootloader"]
+  Storage --> Run["run.sh<br/>GTK window, xterm login shell"]
+  Storage --> Test["test.sh<br/>QEMU_KERNEL_PARAMS=linuxsetup.test, xterm runs the test"]
 ```
 
 ### VM Storage
