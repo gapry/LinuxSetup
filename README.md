@@ -83,19 +83,14 @@ flowchart TB
 flowchart TB
   subgraph NixOS["NixOS"]
     Repository["etc/nixos (repository)"] --> SystemConfig["/etc/nixos"]
-    SystemConfig --> Rebuild["nixos-rebuild switch --flake #linuxsetup"]
+    SystemConfig --> Rebuild["nixos-rebuild switch<br/>--flake #linuxsetup"]
     Rebuild --> Flake["flake.nix<br/>imports every &lt;subdir&gt;/*.nix module"]
-    Flake --> Nix["nix/<br/>nix.nix<br/>nix-ld.nix"]
-    Flake --> Shell["shell/<br/>fish.nix"]
-    Flake --> WM["wm/<br/>xmonad.nix<br/>lightdm"]
-    Flake --> Desktop["desktop/<br/>flatpak.nix"]
-    Flake --> Input["input/<br/>fcitx5.nix"]
-    Flake --> Audio["audio/<br/>pipewire<br/>volumeicon"]
-    Flake --> Font["font/<br/>fonts.nix"]
-    Flake --> Network["network/<br/>NetworkManager<br/>nm-applet"]
-    Flake --> Container["container/<br/>docker.nix"]
-    Flake --> Packages["packages/<br/>one *.nix per tool"]
-    Flake --> Machine["configuration.nix + hardware-configuration.nix<br/>(machine specific, kept out of the repo)"]
+    Flake --> Core["nix/<br/>nix.nix, nix-ld.nix<br/><br/>shell/<br/>fish.nix<br/><br/>container/<br/>docker.nix<br/><br/>packages/<br/>one *.nix per tool"]
+    Flake --> Desktop["wm/<br/>xmonad.nix, lightdm<br/><br/>desktop/<br/>flatpak.nix<br/><br/>input/<br/>fcitx5.nix"]
+    Flake --> Platform["audio/<br/>pipewire, volumeicon<br/><br/>font/<br/>fonts.nix<br/><br/>network/<br/>NetworkManager, nm-applet"]
+    Core --> Machine["configuration.nix<br/>+ hardware-configuration.nix<br/>(machine specific,<br/>kept out of the repo)"]
+    Desktop --> Machine
+    Platform --> Machine
   end
 ```
 
