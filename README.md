@@ -57,6 +57,7 @@ make nixpkgs_derivations nixpkg=BetterSPICE         # build and install BetterSP
 make nixpkgs_derivations nixpkg=BetterSPICE-models  # build and install BetterSPICE vendor models
 make nixpkgs_derivations nixpkg=bytehound           # build and install Bytehound
 make nixpkgs_derivations nixpkg=graphite            # build and install Graphite
+make nixpkgs_derivations nixpkg=SculptForge         # build and install SculptForge
 ```
 
 ### Development

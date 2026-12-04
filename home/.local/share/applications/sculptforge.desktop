@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SculptForge
+Exec=$HOME/.nix-profile/bin/sculptforge %f
+Icon=$HOME/.nix-profile/share/icons/hicolor/512x512/apps/org.sculptforge.SculptForge.png
+Terminal=false
+Categories=Graphics;3DGraphics;
+StartupWMClass=sculptforge
