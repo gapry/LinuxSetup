@@ -2,7 +2,7 @@
 Type=Application
 Name=Graphite
 Exec=$HOME/.nix-profile/bin/graphite
-Icon=$HOME/.nix-profile/share/icons/hicolor/scalable/apps/art.graphite.Graphite.svg
+Icon=$HOME/.nix-profile/share/icons/hicolor/512x512/apps/art.graphite.Graphite.png
 Terminal=false
-Categories=Graphics;VectorGraphics;RasterGraphics;
+Categories=Graphics;2DGraphics;VectorGraphics;RasterGraphics;
 StartupWMClass=art.graphite.Graphite
