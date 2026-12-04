@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
 Name=Graphite
-Exec=$HOME/.local/share/graphite-app/bin/graphite
-Icon=$HOME/.local/share/graphite-app/share/icons/hicolor/scalable/apps/art.graphite.Graphite.svg
+Exec=$HOME/.nix-profile/bin/graphite
+Icon=$HOME/.nix-profile/share/icons/hicolor/scalable/apps/art.graphite.Graphite.svg
 Terminal=false
 Categories=Graphics;VectorGraphics;RasterGraphics;
 StartupWMClass=art.graphite.Graphite

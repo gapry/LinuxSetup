@@ -55,13 +55,6 @@
       };
     in
     {
-      packages.${system} = {
-        bytehound = pkgs.callPackage ./derivations/bytehound.nix { };
-        graphite =
-          homeConfiguration.config.lib.nixGL.wrap
-            (pkgs.callPackage ./derivations/graphite.nix { });
-      };
-
       homeConfigurations."${userConfig.username}" = homeConfiguration;
     };
 }
