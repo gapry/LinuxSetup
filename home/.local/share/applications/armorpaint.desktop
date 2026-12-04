@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=ArmorPaint
+Exec=$HOME/.nix-profile/bin/armorpaint %f
+Icon=$HOME/.nix-profile/share/icons/hicolor/256x256/apps/armorpaint.png
+Terminal=false
+Categories=Graphics;3DGraphics;
+StartupNotify=true
+StartupWMClass=untitled - ArmorPaint_IronApplication
