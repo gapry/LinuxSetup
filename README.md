@@ -26,6 +26,20 @@ make pip                            # install Python CLI tools with pipx
 make npm                            # install global npm packages
 ```
 
+#### OPAM
+```sh
+make local
+make nixpkgs-update
+```
+
+```sh
+make opam_init
+make opam_update
+make opam_switch_create
+make opam_switch_install
+make opam_install_package
+```
+
 ### Home Manager
 ```sh
 make nixpkgs-init                   # initialize Home Manager

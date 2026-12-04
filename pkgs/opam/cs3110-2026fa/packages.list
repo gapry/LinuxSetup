@@ -1,0 +1,8 @@
+utop
+odoc
+ounit2
+qcheck
+bisect_ppx
+menhir
+ocaml-lsp-server
+ocamlformat
