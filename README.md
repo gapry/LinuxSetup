@@ -48,8 +48,15 @@ make nixpkgs-gc                     # remove unreferenced Nix store paths
 make nixpkgs-remove-all-generations # delete old generations and collect garbage
 make nixpkgs-channel-version        # show the configured nixpkgs version
 make nixpkgs-show-generations       # list Home Manager generations
-make nixpkg-bytehound               # build Bytehound and link it at ~/.local/share/bytehound
-make nixpkg-graphite                # build Graphite with nixGL and link it at ~/.local/share/graphite-app
+```
+
+### Nix Derivations
+```sh
+make nixpkgs_derivations nixpkg=<name>              # build derivations/**/<name>.nix and install into ~/.nix-profile
+make nixpkgs_derivations nixpkg=BetterSPICE         # build and install BetterSPICE
+make nixpkgs_derivations nixpkg=BetterSPICE-models  # build and install BetterSPICE vendor models
+make nixpkgs_derivations nixpkg=bytehound           # build and install Bytehound
+make nixpkgs_derivations nixpkg=graphite            # build and install Graphite
 ```
 
 ### Development

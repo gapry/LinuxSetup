@@ -1,4 +1,4 @@
-{ pkgs }:
+{ pkgs, wrapGL ? (pkg: pkg) }:
 
 let
   graphitePkgs = import pkgs.path {
@@ -7,4 +7,4 @@ let
       pkg: pkgs.lib.getName pkg == "graphite";
   };
 in
-graphitePkgs.graphite
+wrapGL graphitePkgs.graphite
