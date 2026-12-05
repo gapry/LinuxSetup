@@ -55,6 +55,12 @@ let
 
     buildPhase = ''
       export HOME=$TMPDIR
+
+      # nixpkgs 26.11 cargoSetupHook sets a sentinel JEMALLOC_OVERRIDE, breaking prefixed tikv-jemalloc-sys
+      #
+      # https://github.com/NixOS/nixpkgs/pull/537108
+      # https://github.com/tikv/jemallocator/blob/a181911517adff5331e43dfd9804086f7c392a25/jemalloc-sys/build.rs#L132
+      unset JEMALLOC_OVERRIDE
       
       BASH_EXE=$(type -p bash)
       export SHELL="$BASH_EXE"
