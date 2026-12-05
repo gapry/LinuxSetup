@@ -120,6 +120,7 @@ let
       ninja
       pkg-config
       qt6.wrapQtAppsHook
+      python3.pkgs.shiboken6-generator
     ];
 
     buildInputs = with pkgs; [
