@@ -1,0 +1,18 @@
+import json
+import os
+
+BUILD_DIR = os.path.join(os.environ["TMPDIR"], "gaffer-build")
+INSTALL_DIR = os.path.join(os.environ["out"], "opt", "gaffer")
+WARNINGS_AS_ERRORS = False
+BOOST_LIB_SUFFIX = ""
+BOOST_PYTHON_LIB_SUFFIX = os.environ["GAFFER_BOOST_PYTHON_LIB_SUFFIX"]
+GAFFERUSD = True
+USD_MONOLITHIC = True
+USD_LIB_PREFIX = ""
+CYCLES_ROOT = ""
+OSLHOME = os.environ["GAFFER_OSLHOME"]
+INKSCAPE = os.environ["GAFFER_INKSCAPE"]
+LOCATE_DEPENDENCY_CPPPATH = json.loads(os.environ["GAFFER_DEP_CPPPATH_JSON"])
+LOCATE_DEPENDENCY_LIBPATH = os.environ["GAFFER_DEP_LIBPATH"]
+LOCATE_DEPENDENCY_PYTHONPATH = os.environ["GAFFER_DEP_PYTHONPATH"]
+ENV_VARS_TO_IMPORT = os.environ["GAFFER_ENV_VARS_TO_IMPORT"]

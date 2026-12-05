@@ -1,0 +1,11 @@
+--- a/SConstruct
++++ b/SConstruct
+@@ -1060,7 +1060,7 @@
+ 		Exit( 1 )
+ 
+ 	if "#define PXR_USE_INTERNAL_BOOST_PYTHON\n" in open( str( pxrVersionHeader ) ) :
+-		usdPythonLib = "${USD_LIB_PREFIX}python"
++		usdPythonLib = "${USD_LIB_PREFIX}" + ("usd_ms" if env["USD_MONOLITHIC"] else "python")
+ 
+ 	usdVersion = None
+ 	for line in open( str( pxrVersionHeader ) ) :

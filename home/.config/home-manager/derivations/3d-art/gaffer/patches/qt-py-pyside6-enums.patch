@@ -1,0 +1,23 @@
+--- a/Qt.py
++++ b/Qt.py
+@@ -2485,3 +2485,20 @@
+ # CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+ # TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+ # SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
++
++if Qt.__binding__ == "PySide6":
++  import enum as _enum
++  for _mod in (Qt.QtCore, Qt.QtGui, Qt.QtWidgets):
++    for _cls_name in dir(_mod):
++      _cls = getattr(_mod, _cls_name, None)
++      if not isinstance(_cls, type):
++        continue
++      for _attr_name in list(_cls.__dict__.keys()):
++        _attr = _cls.__dict__[_attr_name]
++        if isinstance(_attr, type) and issubclass(_attr, _enum.Enum):
++          for _m_name, _m_val in _attr.__members__.items():
++            if _m_name not in _cls.__dict__:
++              try:
++                setattr(_cls, _m_name, _m_val)
++              except (AttributeError, TypeError):
++                pass
