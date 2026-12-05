@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Natron
+Comment=Open-source compositing software
+Exec=$HOME/.nix-profile/bin/natron %f
+Icon=$HOME/.nix-profile/share/icons/hicolor/256x256/apps/natron.png
+Terminal=false
+Categories=Graphics;2DGraphics;Video;
+StartupNotify=true
+StartupWMClass=Natron
