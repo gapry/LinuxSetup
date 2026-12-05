@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Gaffer
+Comment=VFX look development, lighting, and compositing application
+Exec=$HOME/.nix-profile/bin/gaffer %f
+Icon=$HOME/.nix-profile/share/icons/hicolor/96x96/apps/gaffer.png
+Terminal=false
+Categories=Graphics;3DGraphics;
+StartupNotify=true
+StartupWMClass=gaffer

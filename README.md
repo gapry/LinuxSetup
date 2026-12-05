@@ -60,6 +60,7 @@ make nixpkgs_derivations nixpkg=graphite            # build and install Graphite
 make nixpkgs_derivations nixpkg=OpenToonz           # build and install OpenToonz
 make nixpkgs_derivations nixpkg=ArmorPaint          # build and install ArmorPaint
 make nixpkgs_derivations nixpkg=SculptForge         # build and install SculptForge
+make nixpkgs_derivations nixpkg=gaffer              # build and install Gaffer
 ```
 
 ### Development
