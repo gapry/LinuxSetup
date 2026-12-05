@@ -9,7 +9,7 @@ function litellm_github_copilot_init
 
   set -l python "$pipx_home/venvs/litellm/bin/python"
   if not test -x "$python"
-    echo "Error: LiteLLM is not installed. Run make pip from the repository first." >&2
+    echo "Error: LiteLLM is not installed. Run make pipx from the repository first." >&2
     return 1
   end
 

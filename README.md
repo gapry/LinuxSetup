@@ -22,7 +22,8 @@ make nixos                          # deploy etc/nixos to /etc/nixos and run nix
 make snap                           # install packages from the Snap list
 make flatpak                        # configure Flathub and install packages from the Flatpak list
 make curl                           # install coursier and the Temurin JVM
-make pip                            # install Python CLI tools with pipx
+make pipx                           # install Python CLI tools with pipx
+make pipx-reinstall-all             # reinstall all pipx virtual environments with current Python
 make npm                            # install global npm packages
 ```
 
