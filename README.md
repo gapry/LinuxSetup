@@ -42,12 +42,13 @@ make opam_install_package
 
 ### Home Manager
 ```sh
-make nixpkgs-init                   # initialize Home Manager
-make nixpkgs-update                 # update flake inputs and apply Home Manager configuration
-make nixpkgs-gc                     # remove unreferenced Nix store paths
-make nixpkgs-remove-all-generations # delete old generations and collect garbage
-make nixpkgs-channel-version        # show the configured nixpkgs version
-make nixpkgs-show-generations       # list Home Manager generations
+make nixpkgs-init                           # initialize Home Manager
+make nixpkgs-update                         # update flake inputs and apply Home Manager configuration
+make nixpkgs-gc                             # remove unreferenced Nix store paths
+make nixpkgs-remove-all-generations         # delete old generations and collect garbage
+make nixpkgs-channel-version                # show the configured nixpkgs version
+make nixpkgs-channel-update version=<YY.MM> # update Nix channel version and flake.lock files
+make nixpkgs-show-generations               # list Home Manager generations
 ```
 
 ### Nix Derivations

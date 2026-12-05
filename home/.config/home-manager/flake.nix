@@ -2,7 +2,7 @@
   description = "Home Manager Configuration";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     nixgl = {
@@ -11,7 +11,7 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -33,8 +33,11 @@
         config.allowUnfreePredicate = pkg:
           let
             packageName = nixpkgs.lib.getName pkg;
+            baseName = nixpkgs.lib.removeSuffix "-unwrapped" packageName;
           in
-          packageName == "nvidia" || builtins.elem packageName unfreePackageNames;
+          packageName == "nvidia"
+          || builtins.elem packageName unfreePackageNames
+          || builtins.elem baseName unfreePackageNames;
 
         overlays = [
           (final: prev: {

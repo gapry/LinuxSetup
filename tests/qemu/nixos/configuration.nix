@@ -77,5 +77,5 @@ in
 
   virtualisation.additionalPaths = map builtins.storePath extraPaths;
 
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }

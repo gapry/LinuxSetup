@@ -3,7 +3,7 @@
 {
   home.username = userConfig.username;
   home.homeDirectory = userConfig.homeDirectory;
-  home.stateVersion = "25.11";
+  home.stateVersion = "26.11";
 
   imports =
     let

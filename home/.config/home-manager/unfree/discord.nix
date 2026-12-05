@@ -5,7 +5,7 @@ let
     ${pkgs.gtk3.dev}/bin/gtk-query-immodules-3.0 \
       ${pkgs.fcitx5-gtk}/lib/gtk-3.0/3.0.0/immodules/im-fcitx5.so > "$out"
   '';
-  discord = pkgs.discord.overrideAttrs (old: {
+  discord = (pkgs.discord.override { useFHSEnv = false; }).overrideAttrs (old: {
     nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.asar pkgs.jq ];
     preInstall = (old.preInstall or "") + ''
       gappsWrapperArgs+=(--set GTK_IM_MODULE fcitx --set GTK_IM_MODULE_FILE ${fcitxGtkCache})
