@@ -1,0 +1,11 @@
+--- a/SConstruct
++++ b/SConstruct
+@@ -1863,7 +1863,7 @@
+ 	if haveVDB :
+ 
+ 		vdbVersion = None
+-		vdbVersionHeader = env.FindFile( "openvdb/version.h", dependencyIncludes )
++		vdbVersionHeader = env.FindFile( "openvdb/version.h", dependencyIncludes + [ "$VDB_INCLUDE_PATH" ] )
+ 		for line in open( str( vdbVersionHeader ) ) :
+ 			m = re.compile( r"^#define OPENVDB_LIBRARY_MAJOR_VERSION_NUMBER\s*([0-9]+)" ).match( line )
+ 			if m :

@@ -1,0 +1,11 @@
+--- a/SConstruct
++++ b/SConstruct
+@@ -1118,7 +1118,7 @@
+ 		]
+ 	)
+ 
+-	if int( env["BOOST_MINOR_VERSION"] ) >=35 :
++	if int( env["BOOST_MINOR_VERSION"] ) >=35 and int( env["BOOST_MINOR_VERSION"] ) < 89 :
+ 		env.Append( LIBS = [ "boost_system" + env["BOOST_LIB_SUFFIX"] ] )
+ 
+ 	c = configureSharedLibrary( env )

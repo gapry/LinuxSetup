@@ -1,0 +1,43 @@
+--- a/src/Gaffer/TweakPlug.cpp
++++ b/src/Gaffer/TweakPlug.cpp
+@@ -142,7 +142,7 @@
+ 					)
+ 				);
+ 			default:
+-				throw IECore::Exception( fmt::format( "Not a valid tweak mode: {}.", mode ) );
++				throw IECore::Exception( fmt::format( "Not a valid tweak mode: {}.", static_cast<int>( mode ) ) );
+ 		}
+ 	}
+ 	else
+--- a/src/GafferScene/EditScopeAlgo.cpp
++++ b/src/GafferScene/EditScopeAlgo.cpp
+@@ -72,6 +72,7 @@
+ #include "boost/tokenizer.hpp"
+ 
+ #include "fmt/format.h"
++#include "fmt/ranges.h"
+ 
+ #include <unordered_map>
+ 
+--- a/src/GafferScene/RenderController.cpp
++++ b/src/GafferScene/RenderController.cpp
+@@ -1652,7 +1652,7 @@
+ 					IECore::Msg::Warning, "RenderController",
+ 					fmt::format(
+ 						"{} attribute edit{} required geometry to be regenerated",
+-						m_failedAttributeEdits, m_failedAttributeEdits > 1 ? "s" : ""
++						m_failedAttributeEdits.load(), m_failedAttributeEdits > 1 ? "s" : ""
+ 					)
+ 				);
+ 				m_failedAttributeEdits = 0;
+--- a/src/GafferImage/Merge.cpp
++++ b/src/GafferImage/Merge.cpp
+@@ -201,7 +201,7 @@
+ 		case Merge::Min : return functor.template operator()<OpMin>( std::forward<Args>( args )... );
+ 		case Merge::Max : return functor.template operator()<OpMax>( std::forward<Args>( args )... );
+ 		default:
+-			throw InvalidArgumentException( fmt::format( "Invalid Merge Operation : {}", op ) );
++			throw InvalidArgumentException( fmt::format( "Invalid Merge Operation : {}", static_cast<int>( op ) ) );
+ 	}
+ }
+ 
