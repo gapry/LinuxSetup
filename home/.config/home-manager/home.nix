@@ -22,7 +22,7 @@
         builtins.concatLists
           (map (name: modulesIn (directory + "/${name}")) directories);
     in
-    [ ./home-manager.nix ./nix.nix ./nixgl.nix ] ++
+    [ ./home-manager.nix ./nix.nix ./driver/gpu-driver.nix ] ++
     modulesIn (./. + "/free") ++
     modulesIn (./. + "/unfree");
 

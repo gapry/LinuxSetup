@@ -1,9 +1,9 @@
 { pkgs, config, ... }:
 
 {
-  imports = [ ../../nixgl.nix ];
+  imports = [ ../../driver/gpu-driver.nix ];
 
   home.packages = [
-    (config.lib.nixGL.wrap pkgs.kdePackages.kdenlive)
+    (config.lib.gpuDriver.wrap pkgs.kdePackages.kdenlive)
   ];
 }

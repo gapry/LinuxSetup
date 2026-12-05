@@ -17,9 +17,9 @@ let
   });
 in
 {
-  imports = [ ../../nixgl.nix ];
+  imports = [ ../../driver/gpu-driver.nix ];
 
   home.packages = [
-    (config.lib.nixGL.wrap firefox)
+    (config.lib.gpuDriver.wrap firefox)
   ];
 }
