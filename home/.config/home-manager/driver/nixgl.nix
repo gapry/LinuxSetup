@@ -9,7 +9,7 @@ let
   patchedNixGL = pkgs.applyPatches {
     name = "nixgl-nvidia-compat";
     src = nixgl;
-    patches = [ ./patches/nixgl-nvidia-no-kernel.patch ];
+    patches = [ ../patches/nixgl-nvidia-no-kernel.patch ];
   };
 in
 {

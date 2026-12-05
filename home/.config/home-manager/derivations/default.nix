@@ -25,14 +25,15 @@ let
     builtins.concatLists
       (map (name: derivationsIn (directory + "/${name}")) directories);
 
+  driverArgs = {
+    wrapGL = hm.config.lib.gpuDriver.wrap;
+    gpuDriver = hm.config.lib.gpuDriver;
+  };
+
   loadDerivation = path:
     let
       fn = import path;
-      extraArgs =
-        if builtins.functionArgs fn ? wrapGL then
-          { wrapGL = hm.config.lib.nixGL.wrap; }
-        else
-          { };
+      extraArgs = builtins.intersectAttrs (builtins.functionArgs fn) driverArgs;
     in
     pkgs.callPackage fn extraArgs;
 in
