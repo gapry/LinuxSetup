@@ -13,11 +13,11 @@
       #:start (lambda ()
                 (unless (file-exists? data-dir)
                   (mkdir-p data-dir))
-                (make-forkexec-constructor
-                  (list exec-path
-                        "--base-directory" data-dir
-                        "--listen" url
-                        "--port" port)
-                  #:log-file log-file))
+                ((make-forkexec-constructor
+                   (list exec-path
+                         "--base-directory" data-dir
+                         "--listen" url
+                         "--port" port)
+                   #:log-file log-file)))
       #:stop (make-kill-destructor)
       #:respawn? #f)))
