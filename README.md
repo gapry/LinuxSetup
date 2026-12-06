@@ -64,6 +64,7 @@ make nixpkgs_derivations nixpkg=natron              # build and install Natron
 make nixpkgs_derivations nixpkg=ArmorPaint          # build and install ArmorPaint
 make nixpkgs_derivations nixpkg=SculptForge         # build and install SculptForge
 make nixpkgs_derivations nixpkg=gaffer              # build and install Gaffer
+make nixpkgs_derivations nixpkg=ardour              # build and install Ardour
 ```
 
 ### Development
