@@ -12,6 +12,7 @@
 (load (string-append config-dir "litellm_openai.scm"))
 (load (string-append config-dir "openclaw.scm"))
 (load (string-append config-dir "comfyui.scm"))
+(load (string-append config-dir "llama-server.scm"))
 
 (define services-list
   (list dns-service 
@@ -22,6 +23,7 @@
         litellm-anthropic-service
         litellm-openai-service
         openclaw-service
+        llama-server-service
         comfyui-service))
 
 (register-services services-list)
