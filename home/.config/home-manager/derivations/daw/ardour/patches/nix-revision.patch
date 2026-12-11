@@ -1,0 +1,5 @@
+--- /dev/null
++++ b/libs/ardour/revision.cc
+@@ -0,0 +1,2 @@
++#include "libs/ardour/ardour/revision.h"
++namespace ARDOUR { const char* revision = "9.11"; const char* date = ""; }

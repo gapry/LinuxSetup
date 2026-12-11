@@ -6,37 +6,26 @@ let
   majorVersion = lib.versions.major version;
 
   videoInputs = with pkgs; [
+    ffmpeg
     harvid
     xjadeo
   ];
-
-  bundledContent = pkgs.fetchzip {
-    url = "https://web.archive.org/web/20221026200824/http://stuff.ardour.org/loops/ArdourBundledMedia.zip";
-    hash = "sha256-IbPQWFeyMuvCoghFl1ZwZNNcSvLNsH84rGArXnw+t7A=";
-    stripRoot = false;
-  };
 
   ardour = pkgs.stdenv.mkDerivation {
     pname = "ardour";
     inherit version;
 
     src = pkgs.fetchgit {
-      url = "https://github.com/Ardour/ardour.git";
+      url = "https://git.ardour.org/ardour/ardour.git";
       tag = version;
       hash = "sha256-V2q9ccDcH/UPbBEkI5pHPKQVDWcF/6fzD/EPmpOiePg=";
     };
 
-    postPatch = ''
-      printf '#include "libs/ardour/ardour/revision.h"\nnamespace ARDOUR { const char* revision = "${version}"; const char* date = ""; }\n' > libs/ardour/revision.cc
-      patchShebangs ./tools/
-      substituteInPlace libs/ardour/wscript \
-        --replace-fail "if bld.env['build_target'] == 'mingw':" "if True:"
-      substituteInPlace libs/ardour/video_tools_paths.cc \
-        --replace-fail 'ffmpeg_exe = X_("");' 'ffmpeg_exe = X_("${lib.getExe pkgs.ffmpeg}");' \
-        --replace-fail 'ffprobe_exe = X_("");' 'ffprobe_exe = X_("${lib.getExe' pkgs.ffmpeg "ffprobe"}");' \
-        --replace-fail 'harvid_exe = "";' 'harvid_exe = "${lib.getExe pkgs.harvid}";' \
-        --replace-fail 'xjadeo_exe = X_("");' 'xjadeo_exe = X_("${lib.getExe' pkgs.xjadeo "xjremote"}");'
-    '';
+    patches = [
+      ./patches/nix-asm-flags.patch
+      ./patches/nix-revision.patch
+      ./patches/nix-video-tools.patch
+    ];
 
     nativeBuildInputs = with pkgs; [
       doxygen
@@ -58,7 +47,6 @@ let
       cppunit
       curl
       dbus
-      ffmpeg
       fftw
       fftwSinglePrec
       flac
@@ -134,7 +122,6 @@ let
         install -vDm 644 "gtk2_ardour/resources/Ardour-icon_''${size}px.png" \
           "$out/share/icons/hicolor/''${size}x''${size}/apps/ardour${majorVersion}.png"
       done
-      cp -rp "${bundledContent}"/* "$out/share/ardour${majorVersion}/media"
       wrapProgram "$out/bin/ardour${majorVersion}" \
         --prefix PATH : "${lib.makeBinPath videoInputs}"
       ln -s "ardour${majorVersion}" "$out/bin/ardour"
