@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=SuperCollider IDE
+Comment=IDE for the SuperCollider audio synthesis language
+Exec=$HOME/.nix-profile/bin/scide %F
+Icon=$HOME/.nix-profile/share/icons/hicolor/48x48/apps/supercollider.png
+Terminal=false
+StartupWMClass=scide
+Categories=AudioVideo;Audio;Development;IDE;
+MimeType=text/x-sc;
