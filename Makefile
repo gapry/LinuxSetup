@@ -4,6 +4,7 @@ include $(ROOT_DIR)/os/ubuntu/ubuntu.mk
 include $(ROOT_DIR)/pkgs/snap/snap.mk
 include $(ROOT_DIR)/pkgs/flatpak/flatpak.mk
 include $(ROOT_DIR)/pkgs/curl/curl.mk
+include $(ROOT_DIR)/pkgs/coursier/coursier.mk
 include $(ROOT_DIR)/pkgs/pipx/pipx.mk
 include $(ROOT_DIR)/pkgs/npm/npm.mk
 include $(ROOT_DIR)/pkgs/opam/opam.mk
