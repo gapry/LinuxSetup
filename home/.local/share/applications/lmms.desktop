@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=LMMS
+GenericName=Music production suite
+Comment=Music sequencer and synthesizer
+Exec=$HOME/.nix-profile/bin/lmms %f
+Icon=$HOME/.nix-profile/share/icons/hicolor/256x256/apps/lmms.png
+Terminal=false
+Categories=Qt;AudioVideo;Audio;Midi;
+MimeType=application/x-lmms-project;
