@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Audacity
+GenericName=Sound Editor
+Comment=Record and edit audio files
+Exec=$HOME/.nix-profile/bin/audacity %U
+Icon=$HOME/.nix-profile/share/icons/hicolor/512x512/apps/audacity.png
+Terminal=false
+StartupNotify=true
+StartupWMClass=Audacity 4
+Categories=AudioVideo;Audio;AudioVideoEditing;
+MimeType=application/x-audacity;
