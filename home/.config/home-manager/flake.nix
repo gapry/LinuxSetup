@@ -19,13 +19,11 @@
   outputs = { nixpkgs, nixpkgs-unstable, nixgl, home-manager, ... }:
     let
       system = "x86_64-linux";
-      unfreeDirectory = ./unfree;
-      unfreeFiles = nixpkgs.lib.filterAttrs
-        (name: type: type == "regular" && nixpkgs.lib.hasSuffix ".nix" name)
-        (builtins.readDir unfreeDirectory);
       unfreePackageNames = map
-        (name: nixpkgs.lib.removeSuffix ".nix" name)
-        (builtins.attrNames unfreeFiles);
+        (file: nixpkgs.lib.removeSuffix ".nix" (baseNameOf file))
+        (builtins.filter
+          (file: nixpkgs.lib.hasSuffix ".nix" (toString file))
+          (nixpkgs.lib.filesystem.listFilesRecursive ./unfree));
 
       pkgs = import nixpkgs {
         inherit system;
