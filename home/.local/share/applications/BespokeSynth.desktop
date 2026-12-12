@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=BespokeSynth
+GenericName=Software modular synth
+Exec=$HOME/.nix-profile/bin/BespokeSynth
+Icon=$HOME/.nix-profile/share/icons/hicolor/512x512/apps/bespoke_icon.png
+Terminal=false
+StartupWMClass=BespokeSynth
+Categories=AudioVideo;Audio;Music;Midi;
+Keywords=MIDI;Synth;VST;
