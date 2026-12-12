@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Penpot
+Comment=Open-source design and prototyping tool
+Exec=$HOME/.nix-profile/bin/penpot-desktop %U
+Icon=$HOME/.nix-profile/share/icons/hicolor/512x512/apps/penpot.png
+Terminal=false
+StartupNotify=true
+StartupWMClass=penpot-desktop
+Categories=Graphics;
