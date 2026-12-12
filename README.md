@@ -21,7 +21,8 @@ make nixos                          # deploy etc/nixos to /etc/nixos and run nix
 ```sh
 make snap                           # install packages from the Snap list
 make flatpak                        # configure Flathub and install packages from the Flatpak list
-make curl                           # install coursier and the Temurin JVM
+make curl                           # install CLI tools with curl installers
+make coursier                       # install the JVM and Scala tools listed in pkgs/coursier with Coursier
 make pipx                           # install Python CLI tools with pipx
 make pipx-reinstall-all             # reinstall all pipx virtual environments with current Python
 make npm                            # install global npm packages
@@ -125,7 +126,7 @@ flowchart TB
   Sync --> OS{"Operating system"}
   OS --> Ubuntu["utils/os/ubuntu.sh<br/>apt, Snap, Flatpak"]
   OS --> NixOS["utils/os/nixos.sh<br/>/etc/nixos + nixos-rebuild"]
-  Ubuntu --> Curl["pkgs/curl/curl.sh<br/>Coursier, Temurin<br/>+ CLI tools"]
+  Ubuntu --> Curl["pkgs/curl/curl.sh<br/>CLI tools"]
   NixOS --> Curl
   Curl --> Switch["home-manager switch<br/>--impure"]
   Switch --> IsNixOS{"builtins.pathExists /etc/NIXOS"}
@@ -166,7 +167,7 @@ flowchart TB
   Boot --> Mount["mount 9p shared<br/>at /mnt/shared"]
   Mount --> Env["LINUXSETUP_DIR =<br/>/mnt/shared/LinuxSetup"]
   Env --> Install["run utils/install.sh<br/>from shared worktree"]
-  Install --> Verify["verify fish, XMonad, Nix,<br/>Home Manager, Coursier<br/>and JVM"]
+  Install --> Verify["verify fish, XMonad, Nix<br/>and Home Manager"]
   Verify --> Result["LINUXSETUP TEST<br/>PASSED / FAILED<br/>tee /mnt/shared/test.log"]
   Result --> Log["Host<br/>tests/qemu/shared/test.log"]
 

@@ -40,7 +40,5 @@ test -f "$HOME/.config/xmonad/xmonad.hs" || fail "xmonad.hs is missing"
 test -f "$HOME/.config/fish/config.fish" || fail "config.fish is missing"
 test -e "$HOME/.nix-profile/bin" || fail "nix profile is missing"
 test -e "$HOME/.local/state/nix/profiles/home-manager" || fail "home-manager profile is missing"
-test -x "$HOME/.local/share/coursier/bin/cs" || fail "coursier is missing"
-test -d "$("$HOME/.local/share/coursier/bin/cs" java-home --jvm temurin:1.25.0.2)/bin" || fail "java is missing"
 
 printf 'LINUXSETUP TEST PASSED\n'
