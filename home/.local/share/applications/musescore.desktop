@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=MuseScore Studio
+GenericName=Music notation
+Comment=Create, play and print sheet music
+Exec=$HOME/.nix-profile/bin/musescore %U
+Icon=$HOME/.nix-profile/share/icons/hicolor/512x512/apps/mscore.png
+Terminal=false
+StartupNotify=true
+StartupWMClass=MuseScore4
+Categories=AudioVideo;Audio;Music;Midi;Qt;
+Keywords=music;notation;composition;sheet music;score;MIDI;musicxml;
+MimeType=application/x-musescore;application/x-musescore+xml;x-scheme-handler/musescore;application/vnd.recordare.musicxml;application/vnd.recordare.musicxml+xml;application/x-mei+xml;audio/midi;application/x-bww;application/x-biab;application/x-capella;audio/x-gtp;application/x-musedata;application/x-overture;audio/x-ptb;application/x-tef;application/x-sf2;application/x-sf3;
