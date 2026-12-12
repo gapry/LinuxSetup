@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Zrythm
+GenericName=Digital Audio Workstation
+Comment=Highly automated and intuitive digital audio workstation
+Exec=$HOME/.nix-profile/bin/zrythm_launch
+Icon=$HOME/.nix-profile/share/icons/hicolor/scalable/apps/org.zrythm.Zrythm.svg
+Terminal=false
+StartupNotify=true
+StartupWMClass=zrythm
+Categories=AudioVideo;Audio;AudioVideoEditing;Recorder;Music;Sequencer;Midi;
+Keywords=daw;audio;midi;music;
+MimeType=application/x-zrythm-project;
