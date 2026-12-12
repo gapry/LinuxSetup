@@ -2,17 +2,17 @@
 
 (define config-dir (string-append (getenv "HOME") "/.config/shepherd/"))
 
-(load (string-append config-dir "cloudflared.scm"))
-(load (string-append config-dir "redis.scm"))
-(load (string-append config-dir "glances.scm"))
-(load (string-append config-dir "mysql.scm"))
-(load (string-append config-dir "postgresql.scm"))
-(load (string-append config-dir "litellm.scm"))
-(load (string-append config-dir "litellm_anthropic.scm"))
-(load (string-append config-dir "litellm_openai.scm"))
-(load (string-append config-dir "openclaw.scm"))
-(load (string-append config-dir "comfyui.scm"))
-(load (string-append config-dir "llama-server.scm"))
+(load (string-append config-dir "network/cloudflared.scm"))
+(load (string-append config-dir "database/redis.scm"))
+(load (string-append config-dir "monitor/glances.scm"))
+(load (string-append config-dir "database/mysql.scm"))
+(load (string-append config-dir "database/postgresql.scm"))
+(load (string-append config-dir "ai/litellm/litellm.scm"))
+(load (string-append config-dir "ai/litellm/litellm_anthropic.scm"))
+(load (string-append config-dir "ai/litellm/litellm_openai.scm"))
+(load (string-append config-dir "ai/openclaw.scm"))
+(load (string-append config-dir "ai/comfyui.scm"))
+(load (string-append config-dir "ai/llama-server.scm"))
 
 (define services-list
   (list dns-service 
@@ -28,6 +28,6 @@
 
 (register-services services-list)
 
-(define daemon-list '(dns glances))
+(define daemon-list '(glances))
 
 (start-in-the-background daemon-list)
