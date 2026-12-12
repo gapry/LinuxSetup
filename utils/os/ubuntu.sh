@@ -6,7 +6,7 @@ echo "Updating Ubuntu..."
 sudo apt update
 
 echo "Installing Ubuntu packages..."
-xargs -r sudo apt install -y < pkgs/ubuntu/packages.list
+xargs -r sudo apt install -y < os/ubuntu/packages.list
 
 user=$(whoami)
 
