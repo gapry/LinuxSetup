@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=OBS Studio
+GenericName=Streaming/Recording Software
+Comment=Free and Open Source Streaming/Recording Software
+Exec=$HOME/.nix-profile/bin/obs
+Icon=$HOME/.nix-profile/share/icons/hicolor/512x512/apps/com.obsproject.Studio.png
+Terminal=false
+StartupNotify=true
+StartupWMClass=obs
+Categories=AudioVideo;Recorder;
