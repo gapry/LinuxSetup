@@ -13,6 +13,7 @@
 (load (string-append config-dir "ai/openclaw.scm"))
 (load (string-append config-dir "ai/comfyui.scm"))
 (load (string-append config-dir "ai/llama-server.scm"))
+(load (string-append config-dir "ai/magnitude-server.scm"))
 
 (define services-list
   (list dns-service 
@@ -24,6 +25,7 @@
         litellm-openai-service
         openclaw-service
         llama-server-service
+        magnitude-service
         comfyui-service))
 
 (register-services services-list)

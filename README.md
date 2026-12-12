@@ -67,6 +67,7 @@ make nixpkgs_derivations nixpkg=SculptForge         # build and install SculptFo
 make nixpkgs_derivations nixpkg=gaffer              # build and install Gaffer
 make nixpkgs_derivations nixpkg=ardour              # build and install Ardour
 make nixpkgs_derivations nixpkg=llama-cpp           # build and install llama.cpp
+make nixpkgs_derivations nixpkg=magnitude           # build and install the Magnitude CLI, Web UI, and inference engine
 ```
 
 ### Development
