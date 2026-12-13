@@ -69,12 +69,23 @@ make nixpkgs_derivations nixpkg=ardour              # build and install Ardour
 make nixpkgs_derivations nixpkg=llama-cpp           # build and install llama.cpp
 make nixpkgs_derivations nixpkg=magnitude           # build and install the Magnitude CLI, Web UI, and inference engine
 make nixpkgs_derivations nixpkg=strata              # build and install the Strata
+make nixpkgs_derivations nixpkg=basalt              # build and install Basalt
 ```
 
 #### Strata
 ```sh
 make strata_init
 make strata_download
+```
+
+#### Basalt
+```sh
+make basalt_init
+```
+
+#### Hugging Face
+```sh
+hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --local-dir <models_dir>
 ```
 
 ### Development
