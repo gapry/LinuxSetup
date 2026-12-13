@@ -14,6 +14,7 @@
 (load (string-append config-dir "ai/comfyui.scm"))
 (load (string-append config-dir "ai/llama-server.scm"))
 (load (string-append config-dir "ai/magnitude-server.scm"))
+(load (string-append config-dir "ai/strata-server.scm"))
 
 (define services-list
   (list dns-service 
@@ -26,6 +27,7 @@
         openclaw-service
         llama-server-service
         magnitude-service
+        strata-server-service
         comfyui-service))
 
 (register-services services-list)

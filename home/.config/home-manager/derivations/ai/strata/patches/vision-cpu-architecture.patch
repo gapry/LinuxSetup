@@ -1,0 +1,11 @@
+--- a/terminal/tools/vision/own/CMakeLists.txt
++++ b/terminal/tools/vision/own/CMakeLists.txt
+@@ -87,1 +87,2 @@
+   option(STRATA_VIT_OWN_NATIVE "build the reference for this CPU (-march=native)" ${STRATA_VIT_OWN_STANDALONE})
++  set(STRATA_VIT_OWN_CPU_ARCH "native" CACHE STRING "CPU architecture for native reference builds")
+@@ -101,1 +102,1 @@
+-      set_source_files_properties(vit_ref.cpp PROPERTIES COMPILE_OPTIONS "-O3;-march=native")
++      set_source_files_properties(vit_ref.cpp PROPERTIES COMPILE_OPTIONS "-O3;-march=${STRATA_VIT_OWN_CPU_ARCH}")
+@@ -106,1 +107,1 @@
+-    set_source_files_properties(vit_ref.cpp PROPERTIES COMPILE_OPTIONS "-O3;-march=native")
++    set_source_files_properties(vit_ref.cpp PROPERTIES COMPILE_OPTIONS "-O3;-march=${STRATA_VIT_OWN_CPU_ARCH}")

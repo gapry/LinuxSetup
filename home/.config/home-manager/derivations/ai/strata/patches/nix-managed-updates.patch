@@ -1,0 +1,13 @@
+--- a/terminal/strata_cli/cli.py
++++ b/terminal/strata_cli/cli.py
+@@ -2240,1 +2240,3 @@
+-    installer = Path(os.environ.get("STRATA_INSTALL_DIR") or ROOT) / "setup.py"
++    if a.update:
++        return _error("Strata is managed by Nix; rebuild the package to update it.", 5)
++    installer = ROOT / "setup.py"
+@@ -2311,3 +2313,5 @@
+         if a.command == "update" or (a.command == "components" and a.components_command in ("update", "rollback", "install-file", "engines", "use", "remove", "add-build")):
++            if a.command == "update" or a.components_command != "engines":
++                return _error("Strata components are managed by Nix; rebuild the package to update them.", 5, a.output == "json")
+             from strata_cli import update_cmd
+             return update_cmd.run(a)

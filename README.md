@@ -68,6 +68,13 @@ make nixpkgs_derivations nixpkg=gaffer              # build and install Gaffer
 make nixpkgs_derivations nixpkg=ardour              # build and install Ardour
 make nixpkgs_derivations nixpkg=llama-cpp           # build and install llama.cpp
 make nixpkgs_derivations nixpkg=magnitude           # build and install the Magnitude CLI, Web UI, and inference engine
+make nixpkgs_derivations nixpkg=strata              # build and install the Strata
+```
+
+#### Strata
+```sh
+make strata_init
+make strata_download
 ```
 
 ### Development

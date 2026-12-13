@@ -9,6 +9,7 @@ include $(ROOT_DIR)/pkgs/pipx/pipx.mk
 include $(ROOT_DIR)/pkgs/npm/npm.mk
 include $(ROOT_DIR)/pkgs/opam/opam.mk
 include $(ROOT_DIR)/pkgs/nix/nixpkgs.mk
+include $(ROOT_DIR)/pkgs/strata/strata.mk
 include $(ROOT_DIR)/os/nixos/nixos.mk
 include $(ROOT_DIR)/tests/qemu/ubuntu/ubuntu.mk
 include $(ROOT_DIR)/tests/qemu/nixos/nixos.mk

@@ -1,0 +1,27 @@
+--- a/terminal/strata_control/engine_component.py
++++ b/terminal/strata_control/engine_component.py
+@@ -192,2 +192,7 @@
+ def engine_dir(root: Path | None = None) -> Path:
++    packaged = os.environ.get("NIX_STRATA_COMPONENTS")
++    if packaged:
++        components = Path(packaged)
++        if root is None or root.parent != components / "shapes":
++            root = components
+     return (root or components_dir()) / "engine"
+--- a/terminal/strata_control/shape_engine.py
++++ b/terminal/strata_control/shape_engine.py
+@@ -170,2 +170,3 @@
+ def shapes_dir(components: Path | None = None) -> Path:
+-    return (Path(components) if components else ec.components_dir()) / DIR
++    packaged = os.environ.get("NIX_STRATA_COMPONENTS")
++    return (Path(packaged or components) if packaged or components else ec.components_dir()) / DIR
+@@ -568,3 +569,9 @@
++    if os.environ.get("NIX_STRATA_COMPONENTS"):
++        try:
++            return find(shape, components, title=title).exe
++        except ec.EngineMissing as exc:
++            emit(str(exc))
++            return None
+     from strata_control import acquisition, feed as feedmod, signing, updater
+     components = Path(components) if components else ec.components_dir()
+     hw = hardware or updater.detect_hardware()
