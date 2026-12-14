@@ -1,0 +1,19 @@
+{
+  "//": [
+    "Start the model server before running agentty",
+    "herd start basalt-server -> agentty --provider 127.0.0.1:8086",
+    "herd start strata-server -> agentty --provider 127.0.0.1:8085"
+  ],
+  "effort": "auto",
+  "favorite_models": [],
+  "model_id": "Qwen4-35B-A3B",
+  "prefill": {
+    "profile": "local"
+  },
+  "profile": 0,
+  "provider": "127.0.0.1:8086",
+  "provider_models": {
+    "127.0.0.1:8086": "Qwen4-35B-A3B",
+    "127.0.0.1:8085": "inkling-2-mini-sq-10"
+  }
+}
