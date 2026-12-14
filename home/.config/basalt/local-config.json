@@ -1,8 +1,7 @@
 {
-  "version": 2,
   "server": {
     "host": "127.0.0.1",
     "port": 8086
   },
-  "models": []
+  "models_dir": "/media/gapry/MyData/Data/models/basalt"
 }
