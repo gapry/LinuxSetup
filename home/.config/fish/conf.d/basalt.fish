@@ -1,1 +1,3 @@
-set -gx BASALT_MODELS_DIR /media/gapry/MyData/Data/models/basalt
+basalt_endpoint_init
+
+basalt_models_dir_init

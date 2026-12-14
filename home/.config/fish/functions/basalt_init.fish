@@ -6,22 +6,17 @@ function basalt_init
 
   set -l config_dir $HOME/.config/basalt
 
-  if set -q XDG_CONFIG_HOME
-    set config_dir $XDG_CONFIG_HOME/basalt
+  if set -q XDG_CONFIG_HOME[1]; and test -n "$XDG_CONFIG_HOME"
+    set config_dir "$XDG_CONFIG_HOME/basalt"
   end
 
   set -l config $config_dir/basalt_config.json
 
-  command mkdir -p -m 700 -- $BASALT_MODELS_DIR $config_dir
+  command mkdir -p -m 700 -- "$BASALT_MODELS_DIR" "$config_dir"
   or return $status
 
-  if test (stat -f -c %T -- $BASALT_MODELS_DIR) = btrfs
-    command chattr +C -- $BASALT_MODELS_DIR
-    or return $status
-  end
-
-  if not test -e $config
-    command cp -- $config_dir/init-config.json $config
+  if test (stat -f -c %T -- "$BASALT_MODELS_DIR") = btrfs
+    command chattr +C -- "$BASALT_MODELS_DIR"
     or return $status
   end
 
