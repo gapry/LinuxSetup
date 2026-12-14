@@ -2,7 +2,7 @@
   "//": [
     "Start the model server before running agentty",
     "herd start basalt-server -> agentty --provider 127.0.0.1:8086",
-    "herd start strata-server -> agentty --provider 127.0.0.1:8085"
+    "herd start strata-server && agentty --provider $strata_server_endpoint"
   ],
   "effort": "auto",
   "favorite_models": [],

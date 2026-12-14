@@ -1,1 +1,3 @@
-set -gx STRATA_MODELS_DIR /media/gapry/MyData/Data/models/strata
+strata_endpoint_init
+
+strata_models_dir_init
