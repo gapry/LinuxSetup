@@ -21,6 +21,10 @@
 (load (string-append config-dir "network/cloudflared.scm"))
 
 (load (string-append config-dir "monitor/glances.scm"))
+(load (string-append config-dir "monitor/node-exporter.scm"))
+(load (string-append config-dir "monitor/nvidia-exporter.scm"))
+(load (string-append config-dir "monitor/prometheus.scm"))
+(load (string-append config-dir "monitor/grafana.scm"))
 
 (define ai-services-list
   (list litellm-anthropic-service
@@ -41,7 +45,11 @@
   (list dns-service))
 
 (define monitor-services-list
-  (list glances-service))
+  (list glances-service
+        node-exporter-service
+        nvidia-exporter-service
+        prometheus-service
+        grafana-service))
 
 (define services-list
   (append ai-services-list
@@ -49,7 +57,7 @@
           network-services-list
           monitor-services-list))
 
-(define daemon-list '(glances))
+(define daemon-list (map service-canonical-name monitor-services-list))
 
 (register-services services-list)
 
