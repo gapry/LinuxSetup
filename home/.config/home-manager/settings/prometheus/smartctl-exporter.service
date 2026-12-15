@@ -1,0 +1,11 @@
+[Unit]
+Description=Prometheus SMART exporter
+After=local-fs.target
+
+[Service]
+ExecStart=@smartctlExporter@ --web.listen-address=127.0.0.1:9633 --smartctl.path=@smartctl@ --smartctl.interval=5m
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

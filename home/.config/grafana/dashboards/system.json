@@ -1,0 +1,130 @@
+{
+  "uid": "local-system",
+  "title": "Hardware Monitor",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "time": { "from": "now-1h", "to": "now" },
+  "tags": ["system"],
+  "panels": [
+    {
+      "id": 1,
+      "title": "CPU usage",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "expr": "100 * (1 - avg(rate(node_cpu_seconds_total{mode=\"idle\"}[5m])))", "legendFormat": "CPU" }],
+      "fieldConfig": { "defaults": { "unit": "percent", "min": 0, "max": 100 }, "overrides": [] }
+    },
+    {
+      "id": 2,
+      "title": "Memory used",
+      "type": "timeseries",
+      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "expr": "node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes", "legendFormat": "Used" }, { "refId": "B", "expr": "node_memory_MemTotal_bytes", "legendFormat": "Total" }],
+      "fieldConfig": { "defaults": { "unit": "bytes", "min": 0 }, "overrides": [] }
+    },
+    {
+      "id": 3,
+      "title": "Filesystem usage",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 8, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "expr": "100 * (1 - node_filesystem_avail_bytes{fstype=~\"ext4|btrfs|xfs\"} / node_filesystem_size_bytes{fstype=~\"ext4|btrfs|xfs\"})", "legendFormat": "{{mountpoint}}" }],
+      "fieldConfig": { "defaults": { "unit": "percent", "min": 0, "max": 100 }, "overrides": [] }
+    },
+    {
+      "id": 4,
+      "title": "Disk throughput",
+      "type": "timeseries",
+      "gridPos": { "x": 12, "y": 8, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "expr": "rate(node_disk_read_bytes_total{device=~\"nvme[0-9]+n[0-9]+|sd[a-z]+\"}[5m])", "legendFormat": "{{device}} read" }, { "refId": "B", "expr": "rate(node_disk_written_bytes_total{device=~\"nvme[0-9]+n[0-9]+|sd[a-z]+\"}[5m])", "legendFormat": "{{device}} write" }],
+      "fieldConfig": { "defaults": { "unit": "Bps", "min": 0 }, "overrides": [] }
+    },
+    {
+      "id": 5,
+      "title": "Network throughput",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 16, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "expr": "rate(node_network_receive_bytes_total{device=~\"(en|eth|wl|ww).*\"}[5m])", "legendFormat": "{{device}} receive" }, { "refId": "B", "expr": "rate(node_network_transmit_bytes_total{device=~\"(en|eth|wl|ww).*\"}[5m])", "legendFormat": "{{device}} transmit" }],
+      "fieldConfig": { "defaults": { "unit": "Bps", "min": 0 }, "overrides": [] }
+    },
+    {
+      "id": 6,
+      "title": "GPU utilization",
+      "type": "timeseries",
+      "gridPos": { "x": 12, "y": 16, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "expr": "100 * nvidia_smi_utilization_gpu_ratio * on(uuid) group_left(name) nvidia_smi_gpu_info", "legendFormat": "{{name}}" }],
+      "fieldConfig": { "defaults": { "unit": "percent", "min": 0, "max": 100 }, "overrides": [] }
+    },
+    {
+      "id": 7,
+      "title": "GPU memory",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 24, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "expr": "nvidia_smi_memory_used_bytes * on(uuid) group_left(name) nvidia_smi_gpu_info", "legendFormat": "{{name}} used" }, { "refId": "B", "expr": "nvidia_smi_memory_total_bytes * on(uuid) group_left(name) nvidia_smi_gpu_info", "legendFormat": "{{name}} total" }],
+      "fieldConfig": { "defaults": { "unit": "bytes", "min": 0 }, "overrides": [] }
+    },
+    {
+      "id": 8,
+      "title": "GPU temperature and power",
+      "type": "timeseries",
+      "gridPos": { "x": 12, "y": 24, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "expr": "nvidia_smi_temperature_gpu * on(uuid) group_left(name) nvidia_smi_gpu_info", "legendFormat": "{{name}} temperature" }, { "refId": "B", "expr": "nvidia_smi_power_draw_watts * on(uuid) group_left(name) nvidia_smi_gpu_info", "legendFormat": "{{name}} power" }],
+      "fieldConfig": { "defaults": { "min": 0 }, "overrides": [{ "matcher": { "id": "byRegexp", "options": "/temperature/" }, "properties": [{ "id": "unit", "value": "celsius" }] }, { "matcher": { "id": "byRegexp", "options": "/power/" }, "properties": [{ "id": "unit", "value": "watt" }] }] }
+    },
+    {
+      "id": 9,
+      "title": "SSD temperature",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 32, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "expr": "node_hwmon_temp_celsius{chip=~\"nvme_.*\",sensor=\"temp1\"}", "legendFormat": "{{chip}}" }],
+      "fieldConfig": { "defaults": { "unit": "celsius" }, "overrides": [] }
+    },
+    {
+      "id": 10,
+      "title": "SSD endurance used",
+      "description": "Requires the SMART exporter system service.",
+      "type": "timeseries",
+      "gridPos": { "x": 12, "y": 32, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "expr": "smartctl_device_percentage_used", "legendFormat": "{{device}}" }],
+      "fieldConfig": { "defaults": { "unit": "percent", "min": 0 }, "overrides": [] }
+    },
+    {
+      "id": 11,
+      "title": "SSD SMART status",
+      "description": "Requires the SMART exporter system service.",
+      "type": "stat",
+      "gridPos": { "x": 0, "y": 40, "w": 12, "h": 5 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "expr": "smartctl_device_smart_status", "legendFormat": "{{device}}" }],
+      "fieldConfig": { "defaults": { "mappings": [{ "type": "value", "options": { "0": { "text": "Failed" }, "1": { "text": "Healthy" } } }] }, "overrides": [] }
+    },
+    {
+      "id": 12,
+      "title": "Exporter status",
+      "type": "stat",
+      "gridPos": { "x": 12, "y": 40, "w": 12, "h": 5 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "expr": "up", "legendFormat": "{{job}}" }],
+      "fieldConfig": { "defaults": { "mappings": [{ "type": "value", "options": { "0": { "text": "Down" }, "1": { "text": "Up" } } }] }, "overrides": [] }
+    },
+    {
+      "id": 13,
+      "title": "CPU package temperature",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 45, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "refId": "A", "expr": "node_hwmon_temp_celsius * on(chip, sensor) group_left(label) node_hwmon_sensor_label{label=~\"Package id .*\"}", "legendFormat": "{{label}}" }],
+      "fieldConfig": { "defaults": { "unit": "celsius" }, "overrides": [] }
+    }
+  ]
+}
