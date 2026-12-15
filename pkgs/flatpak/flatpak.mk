@@ -1,4 +1,4 @@
 flatpak:
-	cd "$(ROOT_DIR)" && sh ./utils/flatpak.sh
+	cd "$(ROOT_DIR)" && sh ./pkgs/flatpak/flatpak.sh
 
 .PHONY: flatpak

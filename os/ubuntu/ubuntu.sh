@@ -24,7 +24,7 @@ if getent group docker >/dev/null 2>&1 && ! groups | grep -q -w "docker"; then
 fi
 
 sh utils/snap.sh
-sh utils/flatpak.sh
+sh pkgs/flatpak/flatpak.sh
 sh pkgs/curl/curl.sh
 
 echo "Ubuntu setup completed."
