@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=qBittorrent
+GenericName=BitTorrent client
+Comment=Download and share files over BitTorrent
+Exec=$HOME/.nix-profile/bin/qbittorrent %U
+Icon=$HOME/.nix-profile/share/icons/hicolor/scalable/apps/qbittorrent.svg
+Terminal=false
+Categories=Network;FileTransfer;P2P;Qt;
+MimeType=application/x-bittorrent;x-scheme-handler/magnet;
+StartupNotify=false
+StartupWMClass=qbittorrent
+Keywords=bittorrent;torrent;magnet;download;p2p;
