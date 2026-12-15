@@ -57,7 +57,8 @@ let
 
       makeWrapper ${cli}/libexec/magnitude/cli/${version}/magnitude "$out/bin/magnitude" \
         --set MAGNITUDE_ICN_PATH ${engine}/libexec/magnitude/installation.json \
-        --set MAGNITUDE_WEB_DIST ${web}/share/magnitude/web
+        --set MAGNITUDE_WEB_DIST ${web}/share/magnitude/web \
+        --run '. ${./scripts/hardware-info.sh}'
 
       ln -s ${engine}/bin/magnitude-inference "$out/bin/magnitude-inference"
       ln -s ${engine}/bin/magnitude-serve "$out/bin/magnitude-serve"

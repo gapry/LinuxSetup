@@ -83,6 +83,14 @@ make strata_download
 make basalt_init
 ```
 
+#### Magnitude
+```sh
+make magnitude_init
+make magnitude_list
+make magnitude_download
+make magnitude_models
+```
+
 #### Hugging Face
 ```sh
 hf download jesdga/Qwen4-35B-A3B-Basalt Qwen4-35B-A3B-NVFP4.basalt --local-dir <models_dir>

@@ -11,6 +11,7 @@ include $(ROOT_DIR)/pkgs/opam/opam.mk
 include $(ROOT_DIR)/pkgs/nix/nixpkgs.mk
 include $(ROOT_DIR)/models/strata/strata.mk
 include $(ROOT_DIR)/models/basalt/basalt.mk
+include $(ROOT_DIR)/models/magnitude/magnitude.mk
 include $(ROOT_DIR)/os/nixos/nixos.mk
 include $(ROOT_DIR)/tests/qemu/ubuntu/ubuntu.mk
 include $(ROOT_DIR)/tests/qemu/nixos/nixos.mk

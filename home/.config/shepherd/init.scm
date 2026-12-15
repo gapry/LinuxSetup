@@ -27,7 +27,7 @@
         litellm-openai-service
         openclaw-service
         llama-server-service
-        magnitude-service
+        magnitude-server-service
         strata-server-service
         basalt-server-service
         comfyui-service))
