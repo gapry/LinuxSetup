@@ -70,7 +70,7 @@ os_id="$2"
 cd "$repo_root"
 
 source "$repo_root/utils/color.sh"
-source "$repo_root/utils/sync_file.sh"
+source "$repo_root/utils/sync/sync_file.sh"
 
 timestamp=$(date +%Y%m%d%H%M%S)
 mkdir -p "$HOME/backup/LinuxSetup"
