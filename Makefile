@@ -8,7 +8,7 @@ include $(ROOT_DIR)/pkgs/coursier/coursier.mk
 include $(ROOT_DIR)/pkgs/pipx/pipx.mk
 include $(ROOT_DIR)/pkgs/npm/npm.mk
 include $(ROOT_DIR)/pkgs/opam/opam.mk
-include $(ROOT_DIR)/pkgs/nix/nixpkgs.mk
+include $(ROOT_DIR)/pkgs/nixpkg/nixpkgs.mk
 include $(ROOT_DIR)/models/strata/strata.mk
 include $(ROOT_DIR)/models/basalt/basalt.mk
 include $(ROOT_DIR)/models/magnitude/magnitude.mk
@@ -24,6 +24,6 @@ format:
 	cd "$(ROOT_DIR)" && find . -path "./.git" -prune -o -name "*.nix" -exec nixpkgs-fmt {} +
 
 flake-lock:
-	sh "$(ROOT_DIR)/utils/flake_lock.sh"
+	sh "$(ROOT_DIR)/pkgs/nixpkg/flake_lock.sh"
 
 .PHONY: local format flake-lock

@@ -14,12 +14,12 @@ nixpkgs-channel-version:
 	nix eval --inputs-from ~/.config/home-manager nixpkgs#lib.version
 
 nixpkgs-channel-update:
-	cd "$(ROOT_DIR)" && sh ./utils/update_nix_channel.sh "$(version)"
+	cd "$(ROOT_DIR)" && sh ./pkgs/nixpkg/update_nix_channel.sh "$(version)"
 
 nixpkgs-show-generations:
 	home-manager generations
 
 nixpkgs_derivations:
-	cd "$(ROOT_DIR)" && sh ./pkgs/nix/nixpkgs_derivations.sh "$(nixpkg)"
+	cd "$(ROOT_DIR)" && sh ./pkgs/nixpkg/nixpkgs_derivations.sh "$(nixpkg)"
 
 .PHONY: nixpkgs-init nixpkgs-update nixpkgs-gc nixpkgs-channel-version nixpkgs-channel-update nixpkgs-show-generations nixpkgs_derivations nixpkgs-remove-all-generations
