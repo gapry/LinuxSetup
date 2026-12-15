@@ -15,7 +15,7 @@ let
     }
 
     printf '[LinuxSetup Test] Running installer...\n'
-    sh utils/install.sh || fail "installer exited with status $?"
+    sh install.sh || fail "installer exited with status $?"
 
     printf '[LinuxSetup Test] Verifying system...\n'
     test -f /etc/nixos/flake.nix || fail "/etc/nixos/flake.nix is missing"

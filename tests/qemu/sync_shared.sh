@@ -24,4 +24,4 @@ tar -C "$repo_root" \
 
 printf 'Shared directory: %s\n' "$shared_dir"
 printf 'Mount in guest: sudo mkdir -p /mnt/shared && sudo mount -t 9p -o trans=virtio,version=9p2000.L,ro shared /mnt/shared\n'
-printf 'Install in guest: env LINUXSETUP_DIR=/mnt/shared/LinuxSetup sh /mnt/shared/LinuxSetup/utils/install.sh\n'
+printf 'Install in guest: env LINUXSETUP_DIR=/mnt/shared/LinuxSetup sh /mnt/shared/LinuxSetup/install.sh\n'

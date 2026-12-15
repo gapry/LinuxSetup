@@ -36,7 +36,7 @@ sed -i \
   "$file"
 printf '[Update] %s\n' "$file"
 
-file="$repo_root/utils/install.sh"
+file="$repo_root/install.sh"
 sed -i \
   -e "s|release-[0-9][0-9]\.[0-9][0-9]|release-${update_version}|g" \
   "$file"

@@ -24,7 +24,7 @@ done
 sudo -n true 2>/dev/null || fail "passwordless sudo is unavailable"
 
 printf '[LinuxSetup Test] Running installer...\n'
-sh utils/install.sh || fail "installer exited with status $?"
+sh install.sh || fail "installer exited with status $?"
 
 printf '[LinuxSetup Test] Verifying system...\n'
 command -v fish >/dev/null || fail "fish is not installed"
