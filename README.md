@@ -6,7 +6,7 @@ on [Ubuntu](https://ubuntu.com/) and [NixOS](https://nixos.org/) with the [fish 
 
 ## Install
 ```sh
-curl -fsSL https://raw.githubusercontent.com/gapry/LinuxSetup/main/utils/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/gapry/LinuxSetup/main/install.sh | sh
 ```
 
 ## Usage
@@ -149,7 +149,7 @@ flowchart TB
 
 ```mermaid
 flowchart TB
-  Install["utils/install.sh<br/>reads /etc/os-release"] --> Sync["sync home/ to $HOME<br/>back up existing files"]
+  Install["install.sh<br/>reads /etc/os-release"] --> Sync["sync home/ to $HOME<br/>back up existing files"]
   Sync --> OS{"Operating system"}
   OS --> Ubuntu["os/ubuntu/ubuntu.sh<br/>apt, Snap, Flatpak"]
   OS --> NixOS["os/nixos/nixos.sh<br/>/etc/nixos + nixos-rebuild"]
@@ -193,7 +193,7 @@ flowchart TB
   QEMU --> Boot["Guest<br/>boot + autologin"]
   Boot --> Mount["mount 9p shared<br/>at /mnt/shared"]
   Mount --> Env["LINUXSETUP_DIR =<br/>/mnt/shared/LinuxSetup"]
-  Env --> Install["run utils/install.sh<br/>from shared worktree"]
+  Env --> Install["run install.sh<br/>from shared worktree"]
   Install --> Verify["verify fish, XMonad, Nix<br/>and Home Manager"]
   Verify --> Result["LINUXSETUP TEST<br/>PASSED / FAILED<br/>tee /mnt/shared/test.log"]
   Result --> Log["Host<br/>tests/qemu/shared/test.log"]

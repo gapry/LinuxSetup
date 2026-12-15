@@ -18,7 +18,7 @@ include $(ROOT_DIR)/tests/qemu/nixos/nixos.mk
 include $(ROOT_DIR)/tests/xmonad/xmonad.mk
 
 local:
-	bash "$(ROOT_DIR)/utils/local.sh"
+	bash "$(ROOT_DIR)/utils/local/setup.sh"
 
 format:
 	cd "$(ROOT_DIR)" && find . -path "./.git" -prune -o -name "*.nix" -exec nixpkgs-fmt {} +
