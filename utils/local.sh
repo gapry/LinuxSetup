@@ -4,7 +4,7 @@ set -e
 
 REPO_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 
-source "$REPO_ROOT/utils/color.sh"
+source "$REPO_ROOT/utils/ansi/color.sh"
 source "$REPO_ROOT/utils/sync/sync_file.sh"
 
 timestamp=$(date +%Y%m%d%H%M%S)
