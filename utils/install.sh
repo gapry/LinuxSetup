@@ -59,8 +59,8 @@ else
   repo_root="$temp_dir"
 fi
 
-if [ ! -d "$repo_root/home" ] || [ ! -d "$repo_root/utils/os" ]; then
-  printf 'Configuration source is missing home/ or utils/os/.\n' >&2
+if [ ! -d "$repo_root/home" ] || [ ! -f "$repo_root/os/$os_id/$os_id.sh" ]; then
+  printf 'Configuration source is missing home/ or os/%s/%s.sh.\n' "$os_id" "$os_id" >&2
   exit 1
 fi
 
@@ -78,7 +78,7 @@ backup_root=$(mktemp -d "$HOME/backup/LinuxSetup/install-$timestamp-XXXXXX")
 
 sync_file "$repo_root/home" "$backup_root"
 
-sh "$repo_root/utils/os/$os_id.sh" </dev/null
+sh "$repo_root/os/$os_id/$os_id.sh" </dev/null
 
 user=$(id -un)
 sudo -u "$user" -- env HOME="$HOME" USER="$user" \
