@@ -1,0 +1,3 @@
+magnitude_models_dir_init
+
+magnitude_endpoint_init

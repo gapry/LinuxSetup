@@ -1,0 +1,4 @@
+{
+  "models_dir": "/media/gapry/MyData/Data/models/magnitude",
+  "endpoint": "http://127.0.0.1:10100/inference/v1"
+}

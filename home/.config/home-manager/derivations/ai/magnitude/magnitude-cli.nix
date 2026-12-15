@@ -6,6 +6,8 @@ pkgs.stdenv.mkDerivation {
 
   nativeBuildInputs = [ pkgs.bun ];
 
+  patches = [ ./patch/cuda-driver-path.patch ];
+
   postPatch = ''
     cp -a ${bunDeps}/. .
     chmod -R u+w .

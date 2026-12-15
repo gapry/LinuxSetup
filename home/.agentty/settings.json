@@ -1,6 +1,6 @@
 {
   "//": [
-    "Start the model server before running agentty",
+    "herd start magnitude-server && agentty --provider $magnitude_server_endpoint",
     "herd start basalt-server && agentty --provider $basalt_server_endpoint",
     "herd start strata-server && agentty --provider $strata_server_endpoint"
   ],
@@ -14,6 +14,7 @@
   "provider": "127.0.0.1:8086",
   "provider_models": {
     "127.0.0.1:8086": "Qwen4-35B-A3B",
-    "127.0.0.1:8085": "inkling-2-mini-sq-10"
+    "127.0.0.1:8085": "inkling-2-mini-sq-10",
+    "http://127.0.0.1:10100/inference/v1": "hf:magnitudedev/Qwen4-35B-A3B-GGUF/NVFP4/Qwen4-35B-A3B-NVFP4-00001-of-00002.gguf"
   }
 }
