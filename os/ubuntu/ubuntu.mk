@@ -1,4 +1,4 @@
 ubuntu:
-	cd "$(ROOT_DIR)" && sh ./utils/os/ubuntu.sh
+	cd "$(ROOT_DIR)" && sh ./os/ubuntu/ubuntu.sh
 
 .PHONY: ubuntu

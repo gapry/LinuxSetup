@@ -1,4 +1,4 @@
 nixos:
-	cd "$(ROOT_DIR)" && sh ./utils/os/nixos.sh
+	cd "$(ROOT_DIR)" && sh ./os/nixos/nixos.sh
 
 .PHONY: nixos

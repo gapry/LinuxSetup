@@ -151,8 +151,8 @@ flowchart TB
 flowchart TB
   Install["utils/install.sh<br/>reads /etc/os-release"] --> Sync["sync home/ to $HOME<br/>back up existing files"]
   Sync --> OS{"Operating system"}
-  OS --> Ubuntu["utils/os/ubuntu.sh<br/>apt, Snap, Flatpak"]
-  OS --> NixOS["utils/os/nixos.sh<br/>/etc/nixos + nixos-rebuild"]
+  OS --> Ubuntu["os/ubuntu/ubuntu.sh<br/>apt, Snap, Flatpak"]
+  OS --> NixOS["os/nixos/nixos.sh<br/>/etc/nixos + nixos-rebuild"]
   Ubuntu --> Curl["pkgs/curl/curl.sh<br/>CLI tools"]
   NixOS --> Curl
   Curl --> Switch["home-manager switch<br/>--impure"]
