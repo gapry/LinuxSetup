@@ -80,39 +80,10 @@
       "fieldConfig": { "defaults": { "min": 0 }, "overrides": [{ "matcher": { "id": "byRegexp", "options": "/temperature/" }, "properties": [{ "id": "unit", "value": "celsius" }] }, { "matcher": { "id": "byRegexp", "options": "/power/" }, "properties": [{ "id": "unit", "value": "watt" }] }] }
     },
     {
-      "id": 9,
-      "title": "SSD temperature",
-      "type": "timeseries",
-      "gridPos": { "x": 0, "y": 32, "w": 12, "h": 8 },
-      "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "targets": [{ "refId": "A", "expr": "node_hwmon_temp_celsius{chip=~\"nvme_.*\",sensor=\"temp1\"}", "legendFormat": "{{chip}}" }],
-      "fieldConfig": { "defaults": { "unit": "celsius" }, "overrides": [] }
-    },
-    {
-      "id": 10,
-      "title": "SSD endurance used",
-      "description": "Requires the SMART exporter system service.",
-      "type": "timeseries",
-      "gridPos": { "x": 12, "y": 32, "w": 12, "h": 8 },
-      "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "targets": [{ "refId": "A", "expr": "smartctl_device_percentage_used", "legendFormat": "{{device}}" }],
-      "fieldConfig": { "defaults": { "unit": "percent", "min": 0 }, "overrides": [] }
-    },
-    {
-      "id": 11,
-      "title": "SSD SMART status",
-      "description": "Requires the SMART exporter system service.",
-      "type": "stat",
-      "gridPos": { "x": 0, "y": 40, "w": 12, "h": 5 },
-      "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "targets": [{ "refId": "A", "expr": "smartctl_device_smart_status", "legendFormat": "{{device}}" }],
-      "fieldConfig": { "defaults": { "mappings": [{ "type": "value", "options": { "0": { "text": "Failed" }, "1": { "text": "Healthy" } } }] }, "overrides": [] }
-    },
-    {
       "id": 12,
       "title": "Exporter status",
       "type": "stat",
-      "gridPos": { "x": 12, "y": 40, "w": 12, "h": 5 },
+      "gridPos": { "x": 0, "y": 32, "w": 12, "h": 5 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [{ "refId": "A", "expr": "up", "legendFormat": "{{job}}" }],
       "fieldConfig": { "defaults": { "mappings": [{ "type": "value", "options": { "0": { "text": "Down" }, "1": { "text": "Up" } } }] }, "overrides": [] }
@@ -121,7 +92,7 @@
       "id": 13,
       "title": "CPU package temperature",
       "type": "timeseries",
-      "gridPos": { "x": 0, "y": 45, "w": 12, "h": 8 },
+      "gridPos": { "x": 12, "y": 32, "w": 12, "h": 8 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [{ "refId": "A", "expr": "node_hwmon_temp_celsius * on(chip, sensor) group_left(label) node_hwmon_sensor_label{label=~\"Package id .*\"}", "legendFormat": "{{label}}" }],
       "fieldConfig": { "defaults": { "unit": "celsius" }, "overrides": [] }
