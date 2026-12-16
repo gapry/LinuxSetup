@@ -1,0 +1,45 @@
+[mgr]
+cwd = { fg = "#7ec8e3", bold = true }
+find_keyword = { fg = "#f4ce79", bold = true, underline = true }
+find_position = { fg = "#c5a3e8", bold = true }
+symlink_target = { fg = "#8abeb7", italic = true }
+border_style = { fg = "#596b80" }
+marker_copied = { fg = "#a8d89f", bg = "#a8d89f" }
+marker_cut = { fg = "#e89595", bg = "#e89595" }
+marker_marked = { fg = "#7ec8e3", bg = "#7ec8e3" }
+marker_selected = { fg = "#f4ce79", bg = "#f4ce79" }
+
+[indicator]
+current = { fg = "#e5edf5", bg = "#394e63", bold = true }
+parent = { reversed = true }
+preview = { underline = true }
+
+[tabs]
+active = { fg = "#17212b", bg = "#7ec8e3", bold = true }
+inactive = { fg = "#b8c5d2", bg = "#394653" }
+
+[mode]
+normal_main = { fg = "#17212b", bg = "#7ec8e3", bold = true }
+normal_alt = { fg = "#7ec8e3", bg = "#394653" }
+select_main = { fg = "#17212b", bg = "#a8d89f", bold = true }
+select_alt = { fg = "#a8d89f", bg = "#394653" }
+unset_main = { fg = "#17212b", bg = "#e89595", bold = true }
+unset_alt = { fg = "#e89595", bg = "#394653" }
+
+[status]
+perm_type = { fg = "#7ec8e3" }
+perm_read = { fg = "#f4ce79" }
+perm_write = { fg = "#e89595" }
+perm_exec = { fg = "#a8d89f" }
+perm_sep = { fg = "#7d8b99" }
+
+[which]
+border = { fg = "#7ec8e3" }
+cand = { fg = "#7ec8e3", bold = true }
+rest = { fg = "#7d8b99" }
+desc = { fg = "#c5a3e8" }
+
+[notify]
+title_info = { fg = "#a8d89f" }
+title_warn = { fg = "#f4ce79" }
+title_error = { fg = "#e89595" }

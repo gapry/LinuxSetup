@@ -1,0 +1,30 @@
+[mgr]
+ratio = [1, 3, 4]
+show_hidden = true
+show_symlink = true
+sort_by = "mtime"
+sort_reverse = true
+sort_dir_first = true
+linemode = "mtime"
+
+[preview]
+wrap = "yes"
+tab_size = 2
+
+[opener]
+open = [
+  { run = '''
+if [ "$(file -bL --mime-encoding -- %s1)" != us-ascii ]; then
+  xdg-open %s1 >/dev/null 2>&1 &
+elif [ -n "$ZELLIJ" ]; then
+  zellij action new-pane --direction right --close-on-exit -- nvim %s1
+else
+  nvim %s1
+fi
+''', block = true, desc = "Open" }
+]
+
+[open]
+rules = [
+  { url = "*", use = "open" }
+]
