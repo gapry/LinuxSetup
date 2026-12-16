@@ -1,0 +1,7 @@
+[mgr]
+prepend_keymap = [
+  { on = ["g", "w"], run = "cd ~/Workspaces", desc = "Go to Workspaces" },
+  { on = ["g", "p"], run = "cd ~/Workspaces/Projects", desc = "Go to Projects" },
+  { on = ["g", "n"], run = "cd ~/.config/home-manager", desc = "Go to Home Manager" },
+  { on = ["g", "y"], run = "cd ~/.config/yazi", desc = "Go to Yazi configuration" }
+]
