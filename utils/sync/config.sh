@@ -1,6 +1,6 @@
 #!/bin/bash
 
-sync_file() {
+sync_config() {
   local src_root="$1"
   local backup_root="$2"
 

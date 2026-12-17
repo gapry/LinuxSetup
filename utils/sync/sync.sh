@@ -14,7 +14,7 @@ source "$sync_dir/../ansi/color.sh"
 source "$sync_dir/config.sh"
 source "$sync_dir/desktop.sh"
 
-sync_file "$src_root" "$backup_root"
+sync_config "$src_root" "$backup_root"
 bash "$sync_dir/zellij.sh" "$src_root"
 sync_desktop "$src_root"
 
