@@ -1,0 +1,26 @@
+layout {
+  default_tab_template {
+    pane size=1 borderless=true {
+      plugin location="tab-bar"
+    }
+
+    children
+
+    pane size=1 borderless=true {
+      plugin location="status-bar"
+    }
+  }
+
+  tab name="source" focus=true {
+    pane
+  }
+
+  tab name="build" split_direction="vertical" {
+    pane name="build"
+    pane name="test"
+  }
+
+  tab name="review" {
+    pane
+  }
+}
