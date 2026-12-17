@@ -1,4 +1,5 @@
 nix
+curl
 fish
 flatpak
 snapd

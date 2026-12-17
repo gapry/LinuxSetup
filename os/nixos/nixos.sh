@@ -55,6 +55,4 @@ for group in docker networkmanager; do
   fi
 done
 
-sh pkgs/curl/curl.sh
-
 echo "NixOS setup completed."
