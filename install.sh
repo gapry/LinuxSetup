@@ -69,14 +69,11 @@ repo_root="$1"
 os_id="$2"
 cd "$repo_root"
 
-source "$repo_root/utils/ansi/color.sh"
-source "$repo_root/utils/sync/sync_file.sh"
-
 timestamp=$(date +%Y%m%d%H%M%S)
 mkdir -p "$HOME/backup/LinuxSetup"
 backup_root=$(mktemp -d "$HOME/backup/LinuxSetup/install-$timestamp-XXXXXX")
 
-sync_file "$repo_root/home" "$backup_root"
+bash "$repo_root/utils/sync/sync.sh" "$repo_root/home" "$backup_root"
 
 sh "$repo_root/os/$os_id/$os_id.sh" </dev/null
 
