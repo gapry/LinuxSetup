@@ -1,0 +1,25 @@
+auto_sync = false
+bind_up_arrow = false
+enter_accept = false
+filter_mode = "global"
+keymap_mode = "vim-insert" # https://docs.atuin.sh/latest/configuration/key-binding/#vim-mode
+search_mode = "fuzzy"
+secrets_filter = true
+
+[keymap.vim-insert]
+up = "noop"
+down = "noop"
+left = "noop"
+right = "noop"
+
+[keymap.vim-normal]
+up = "noop"
+down = "noop"
+left = "noop"
+right = "noop"
+
+[keymap.inspector]
+up = "noop"
+down = "noop"
+left = "noop"
+right = "noop"
